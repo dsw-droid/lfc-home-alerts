@@ -1,7 +1,7 @@
 {
   "consecutive_failures": 0,
   "initialised": true,
-  "last_total_entries": 68,
+  "last_total_entries": 72,
   "matches": {
     "liverpool-champions-league-fc-porto-202627": {
       "entries": {
@@ -211,7 +211,17 @@
       "url": "https://www.liverpoolfc.com/tickets/match/liverpool-v-sunderland-english-premier-league-20261202"
     },
     "liverpool-v-tottenham-hotspur-english-premier-league-20261219": {
-      "entries": {},
+      "entries": {
+        "Additional Members Sale": "Mon 14 Dec 2026, 11:00am",
+        "Additional Members Sale Registration": "Tue 8 Dec 2026, 11:00am",
+        "Additional Members Sale Registration #2": "Tue 8 Dec 2026, 11:00am",
+        "Additional Members Sale Registration #3": "Tue 8 Dec 2026, 11:00am",
+        "Additional Members Sale Registration #4": "Tue 8 Dec 2026, 11:00am",
+        "Additional Members Sale Registration #5": "Tue 8 Dec 2026, 11:00am",
+        "Local General Ballot": "Tue 8 Dec 2026, 10:00am",
+        "Local Members Ballot": "Tue 8 Dec 2026, 10:00am",
+        "Young Adult Area Ballot": "Tue 8 Dec 2026, 10:00am"
+      },
       "kickoff": "17:30 / SAT 19 DEC",
       "name": "Liverpool v Tottenham Hotspur",
       "url": "https://www.liverpoolfc.com/tickets/match/liverpool-v-tottenham-hotspur-english-premier-league-20261219"
