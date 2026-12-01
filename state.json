@@ -1,7 +1,7 @@
 {
   "consecutive_failures": 0,
   "initialised": true,
-  "last_total_entries": 66,
+  "last_total_entries": 68,
   "matches": {
     "liverpool-champions-league-fc-porto-202627": {
       "entries": {
@@ -200,6 +200,8 @@
       "entries": {
         "Additional Members Sale": "Mon 23 Nov 2026, 11:00am",
         "Additional Members Sale Registration": "Tue 17 Nov 2026, 11:00am",
+        "All Red Members": "Tue 1 Dec 2026, 15:30pm",
+        "All Red Members #2": "Tue 1 Dec 2026, 15:30pm",
         "Local General Ballot": "Tue 17 Nov 2026, 10:00am",
         "Local Members Ballot": "Tue 17 Nov 2026, 10:00am",
         "Young Adult Area Ballot": "Tue 17 Nov 2026, 10:00am"
