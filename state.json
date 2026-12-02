@@ -1,7 +1,7 @@
 {
   "consecutive_failures": 0,
   "initialised": true,
-  "last_total_entries": 77,
+  "last_total_entries": 76,
   "matches": {
     "liverpool-champions-league-fc-porto-202627": {
       "entries": {
@@ -50,8 +50,10 @@
     "liverpool-v-bournemouth-english-league-cup-20261216": {
       "entries": {
         "All Season Ticket Holders and *All Red Members Who Require A Wheelchair Bay": "Wed 2 Dec 2026, 08:15am",
+        "All Season Ticket Holders and All Red Members": "Thu 3 Dec 2026, 11:00am",
         "Priority Right Holders": "Tue 1 Dec 2026, 11:00am",
-        "Season Ticket Holders and All Red Members": "Tue 1 Dec 2026, 14:00pm",
+        "Season Ticket Holders & All Red Members who have registered": "Tue 8 Dec 2026, 14:00pm",
+        "Season Ticket Holders and All Red Members": "Wed 2 Dec 2026, 08:15am",
         "Season Ticket Holders and All Red Members #2": "Wed 2 Dec 2026, 08:15am",
         "Season Ticket Holders and All Red Members Who Require A Wheelchair Bay": "Tue 1 Dec 2026, 14:00pm"
       },
