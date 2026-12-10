@@ -9,17 +9,21 @@ Every run:
      (members sale registration, ballot registration, sale dates...).
   3. Compares with state.json and sends a phone push (via ntfy) for anything
      NEW or CHANGED.
+  4. Writes calendar.ics (one event per date) that you can subscribe to from
+     Google / Apple / Outlook calendar.
 
 Usage:
   python tracker.py                 # normal run
   python tracker.py --dry-run       # print alerts, don't send, don't save state
   python tracker.py --test-notify   # send a test push and exit
+  python tracker.py --build-calendar  # rebuild calendar.ics from state.json (no scraping)
 
 Environment:
   NTFY_TOPIC   (required) your private ntfy topic name
   NTFY_SERVER  (optional) default https://ntfy.sh
   NTFY_TOKEN   (optional) access token if your topic is protected
   STATE_FILE   (optional) default state.json
+  CALENDAR_FILE (optional) default calendar.ics
 """
 from __future__ import annotations
 
@@ -29,16 +33,24 @@ import os
 import re
 import sys
 import time
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 import requests
 
 LIST_URL = "https://www.liverpoolfc.com/tickets?category=mens"
-MATCH_LINK = 'a[href*="/tickets/match/"]'
+# Fixture cards only: the site's news-ticker banner also links to match pages but is hidden/not a card.
+MATCH_LINK = 'a[href*="/tickets/match/"]:not([class*="ticker"])'
 HOME_VENUE = "anfield"
 MAX_FAILURES_BEFORE_ALERT = 4  # consecutive broken runs before you get a "tracker is broken" push
 
 STATE_FILE = Path(os.environ.get("STATE_FILE", "state.json"))
+CALENDAR_FILE = Path(os.environ.get("CALENDAR_FILE", "calendar.ics"))
+ALARM_MINUTES = 15   # reminder before each calendar event (honoured by Apple/Outlook)
+EVENT_MINUTES = 30   # length of each calendar event
+LONDON = ZoneInfo("Europe/London")
+_FALLBACK_STAMP = "20260101T000000Z"
 NTFY_SERVER = os.environ.get("NTFY_SERVER", "https://ntfy.sh").rstrip("/")
 NTFY_TOPIC = os.environ.get("NTFY_TOPIC")
 NTFY_TOKEN = os.environ.get("NTFY_TOKEN")
@@ -113,6 +125,20 @@ def is_mens_home(href: str, card_text: str) -> bool:
     return HOME_VENUE in text
 
 
+def select_home_urls(cards: list[dict]) -> list[str]:
+    """cards = [{"href", "text"}]. Keep a match if ANY link to it is a men's home card.
+    (A banner/ticker link to the same match must not hide the real card.)"""
+    order: list[str] = []
+    home: set[str] = set()
+    for c in cards:
+        href = c["href"].split("?")[0]
+        if href not in order:
+            order.append(href)
+        if is_mens_home(href, clean(c["text"])):
+            home.add(href)
+    return [h for h in order if h in home]
+
+
 def slug_of(url: str) -> str:
     return url.split("?")[0].rstrip("/").rsplit("/", 1)[-1]
 
@@ -136,7 +162,7 @@ def _dismiss_cookie_banner(page) -> None:
 
 def discover_home_matches(page) -> list[str]:
     page.goto(LIST_URL, wait_until="domcontentloaded", timeout=60_000)
-    page.wait_for_selector(MATCH_LINK, timeout=45_000)
+    page.wait_for_selector(MATCH_LINK, state="attached", timeout=45_000)
     _dismiss_cookie_banner(page)
 
     load_more = page.locator("button, a").filter(has_text=re.compile(r"^\s*load more\s*$", re.I))
@@ -155,15 +181,7 @@ def discover_home_matches(page) -> list[str]:
     cards = page.eval_on_selector_all(
         MATCH_LINK, "els => els.map(e => ({href: e.href, text: e.innerText}))"
     )
-    seen, urls = set(), []
-    for c in cards:
-        href = c["href"].split("?")[0]
-        if href in seen:
-            continue
-        seen.add(href)
-        if is_mens_home(href, clean(c["text"])):
-            urls.append(href)
-    return urls
+    return select_home_urls(cards)
 
 
 def fetch_match(page, url: str) -> dict:
@@ -171,7 +189,7 @@ def fetch_match(page, url: str) -> dict:
     if resp is not None and resp.status >= 400:
         raise RuntimeError(f"HTTP {resp.status}")
     try:
-        page.wait_for_selector("h2", timeout=20_000)
+        page.wait_for_selector("h2", state="attached", timeout=20_000)
     except Exception:
         raise RuntimeError("page did not render (no headings)")
     try:
@@ -180,10 +198,12 @@ def fetch_match(page, url: str) -> dict:
         pass
 
     body = page.inner_text("body")
-    h2 = [clean(t) for t in page.locator("h2").all_inner_texts()]
+    h2 = [t for t in (clean(x) for x in page.locator("h2").all_inner_texts()) if t]
     name = None
-    if len(h2) >= 2 and h2[0].lower().startswith("liverpool") and len(h2[0]) + len(h2[1]) < 60:
-        name = f"{h2[0]} v {h2[1]}"
+    for i, heading in enumerate(h2[:-1]):
+        if heading.lower().startswith("liverpool") and len(heading) + len(h2[i + 1]) < 60:
+            name = f"{heading} v {h2[i + 1]}"
+            break
     kickoff = _KICKOFF_RE.search(body)
     return {
         "name": name or pretty_slug(slug_of(url)),
@@ -210,7 +230,7 @@ def notify(title: str, message: str, click: str | None = None, priority: int = 4
 
 
 def build_alert(name: str, kickoff: str, changes) -> tuple[str, str]:
-    title = f"🎟️ {name} – ticket info"
+    title = f"{name} – ticket info"
     if kickoff:
         title += f" ({kickoff.split('/')[-1].strip().title()})"
     lines = []
@@ -220,6 +240,96 @@ def build_alert(name: str, kickoff: str, changes) -> tuple[str, str]:
         else:
             lines.append(f"• {t}: {old_date} → {new_date} (CHANGED)")
     return title, "\n".join(lines)
+
+
+# --------------------------------------------------------------------------- #
+# Calendar feed (.ics)
+# --------------------------------------------------------------------------- #
+
+_DT_RE = re.compile(r"(\d{1,2})\s+([A-Za-z]{3})[A-Za-z]*\s+(\d{4}),?\s+(\d{1,2})[:.](\d{2})\s*([ap])m", re.I)
+_MONTHS = {m: i for i, m in enumerate("jan feb mar apr may jun jul aug sep oct nov dec".split(), 1)}
+
+
+def parse_dt(s: str) -> datetime | None:
+    """'Tue 17 Nov 2026, 11:00am' (UK local time) -> aware UTC datetime."""
+    m = _DT_RE.search(s)
+    if not m:
+        return None
+    day, mon, year, hh, mm, ap = m.groups()
+    month = _MONTHS.get(mon.lower())
+    if not month:
+        return None
+    hour = int(hh) % 12 + (12 if ap.lower() == "p" else 0)
+    try:
+        return datetime(int(year), month, int(day), hour, int(mm), tzinfo=LONDON).astimezone(timezone.utc)
+    except ValueError:
+        return None
+
+
+def _esc(s: str) -> str:
+    return s.replace("\\", "\\\\").replace(";", "\\;").replace(",", "\\,").replace("\n", "\\n")
+
+
+def _fold(line: str) -> str:
+    """RFC 5545 line folding: max 75 octets per line, continuation lines start with a space."""
+    parts, cur = [], ""
+    for ch in line:
+        limit = 74 if parts else 75
+        if len((cur + ch).encode()) > limit:
+            parts.append(cur)
+            cur = ch
+        else:
+            cur += ch
+    parts.append(cur)
+    return "\r\n ".join(parts)
+
+
+def _fmt(dt: datetime) -> str:
+    return dt.strftime("%Y%m%dT%H%M%SZ")
+
+
+def build_ics(matches: dict) -> str:
+    events = []
+    for slug, rec in matches.items():
+        for title, date in rec.get("entries", {}).items():
+            start = parse_dt(date)
+            if start is None:
+                print(f"  ! calendar: could not read date {date!r} for {slug}/{title}", file=sys.stderr)
+                continue
+            stamp = rec.get("updated", {}).get(title, _FALLBACK_STAMP)
+            stamp_dt = datetime.strptime(stamp, "%Y%m%dT%H%M%SZ").replace(tzinfo=timezone.utc)
+            seq = max(0, int((stamp_dt - datetime(2026, 1, 1, tzinfo=timezone.utc)).total_seconds() // 60))
+            name = rec.get("name") or pretty_slug(slug)
+            uid = f"{slug}--{re.sub(r'[^a-z0-9]+', '-', title.lower()).strip('-')}@lfc-ticket-tracker"
+            summary = f"🎟️ {name}: {title}"
+            desc = (f"{title} for {name}"
+                    + (f" (kick-off {rec['kickoff']})" if rec.get("kickoff") else "")
+                    + f".\nStart time as listed on the LFC match page. Closing time and eligibility are on the page:\n{rec.get('url', '')}")
+            ev = ["BEGIN:VEVENT", f"UID:{uid}", f"DTSTAMP:{stamp}", f"LAST-MODIFIED:{stamp}", f"SEQUENCE:{seq}",
+                  f"DTSTART:{_fmt(start)}", f"DTEND:{_fmt(start + timedelta(minutes=EVENT_MINUTES))}",
+                  f"SUMMARY:{_esc(summary)}", f"DESCRIPTION:{_esc(desc)}"]
+            if rec.get("url"):
+                ev.append(f"URL:{rec['url']}")
+            ev += ["BEGIN:VALARM", "ACTION:DISPLAY", f"DESCRIPTION:{_esc(summary)}",
+                   f"TRIGGER:-PT{ALARM_MINUTES}M", "END:VALARM", "END:VEVENT"]
+            events.append((start, uid, ev))
+    events.sort(key=lambda e: (e[0], e[1]))
+
+    lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//lfc-ticket-tracker//EN", "CALSCALE:GREGORIAN",
+             "METHOD:PUBLISH", "X-WR-CALNAME:LFC home ticket dates", "X-WR-TIMEZONE:Europe/London",
+             "REFRESH-INTERVAL;VALUE=DURATION:PT1H", "X-PUBLISHED-TTL:PT1H"]
+    for _, _, ev in events:
+        lines += ev
+    lines.append("END:VCALENDAR")
+    return "\r\n".join(_fold(l) for l in lines) + "\r\n"
+
+
+def write_calendar(state: dict) -> int:
+    """Write calendar.ics if its content changed. Returns the number of events."""
+    data = build_ics(state.get("matches", {})).encode("utf-8")
+    if not CALENDAR_FILE.exists() or CALENDAR_FILE.read_bytes() != data:
+        CALENDAR_FILE.write_bytes(data)
+    return data.count(b"BEGIN:VEVENT")
 
 
 # --------------------------------------------------------------------------- #
@@ -241,7 +351,7 @@ def record_failure(state: dict, reason: str, dry_run: bool) -> None:
     print(f"FAILURE ({state['consecutive_failures']}): {reason}", file=sys.stderr)
     if not dry_run:
         if state["consecutive_failures"] == MAX_FAILURES_BEFORE_ALERT:
-            notify("⚠️ LFC tracker may be broken",
+            notify("LFC tracker may be broken",
                    f"{state['consecutive_failures']} runs in a row failed.\n{reason}\n"
                    "The site layout may have changed or is blocking the checker.",
                    priority=3, tags=["warning"])
@@ -257,6 +367,7 @@ def run(dry_run: bool) -> None:
     matches = state.setdefault("matches", {})
     pending: list[tuple[str, str, list, str]] = []
     total_entries = failed_pages = 0
+    now_stamp = _fmt(datetime.now(timezone.utc))
 
     with sync_playwright() as p:
         browser = p.chromium.launch()
@@ -288,6 +399,8 @@ def run(dry_run: bool) -> None:
             print(f"  {info['name']}: {len(info['entries'])} entries, {len(changes)} new/changed")
             if changes and not first_run:
                 pending.append((info["name"], info["kickoff"], changes, url))
+            for _kind, title, _new, _old in changes:
+                rec.setdefault("updated", {})[title] = now_stamp
 
             rec.update(name=info["name"], kickoff=info["kickoff"], url=url)
             rec["entries"].update({t: e["date"] for t, e in info["entries"].items()})  # cumulative
@@ -307,7 +420,7 @@ def run(dry_run: bool) -> None:
 
     if first_run and not dry_run:
         with_info = sum(1 for m in matches.values() if m["entries"])
-        notify("✅ LFC ticket tracker is live",
+        notify("LFC ticket tracker is live",
                f"Watching {len(urls)} men's home games. {with_info} already have dates "
                "(not alerted). You'll be pinged when new info appears or dates change.",
                priority=3, tags=["white_check_mark"])
@@ -315,16 +428,22 @@ def run(dry_run: bool) -> None:
     state.update(initialised=True, consecutive_failures=0, last_total_entries=total_entries)
     if not dry_run:
         save_state(state)
+        print(f"calendar.ics: {write_calendar(state)} events")
 
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--dry-run", action="store_true", help="print alerts; don't send or save state")
     ap.add_argument("--test-notify", action="store_true", help="send a test push and exit")
+    ap.add_argument("--build-calendar", action="store_true", help="rebuild calendar.ics from state.json and exit")
     args = ap.parse_args()
 
+    if args.build_calendar:
+        print(f"calendar.ics: {write_calendar(load_state())} events")
+        return
+
     if args.test_notify:
-        notify("🎟️ LFC tracker test", "If you can read this, phone alerts work.", tags=["soccer"])
+        notify("LFC tracker test", "If you can read this, phone alerts work.", tags=["soccer"])
         print("Test notification sent.")
         return
     run(args.dry_run)
