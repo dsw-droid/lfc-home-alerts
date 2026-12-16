@@ -24,6 +24,13 @@ summary{display:flex;justify-content:space-between;align-items:center;gap:10px;p
 summary::-webkit-details-marker{display:none}summary>.r{position:relative;padding-right:18px}
 summary>.r::after{content:'›';position:absolute;right:0;top:50%;transform:translateY(-50%) rotate(90deg);color:var(--mut);font-size:22px;transition:transform .15s}
 details[open]>summary>.r::after{transform:translateY(-50%) rotate(-90deg)}.body{padding-bottom:10px}
+.tabs{display:flex;gap:6px}.tabs button{flex:1;margin:0}.tabs button.on{background:var(--red)!important;color:#fff}
+.tb{width:100%;border-collapse:collapse}.tb th{font-size:12px;color:var(--mut);text-align:right;font-weight:600;padding:0 0 6px}
+.tb td{padding:7px 0;border-top:1px solid #e8e8ee;text-align:right}.tb td:first-child,.tb th:first-child{text-align:left}
+.tb tr.tot td{font-weight:700;border-top:2px solid var(--red)}
+.fx{justify-content:flex-start}.fo{flex:1;font-weight:600}.x{padding:6px 10px;margin:0}
+.chk{width:36px;height:36px;padding:0;margin:0;border-radius:10px;background:#ececf1;color:#fff;font-size:20px}.chk.on{background:var(--grn)}
+select,input{font:inherit;color:var(--fg);background:#f4f4f6;border:1px solid #d5d5dd;border-radius:8px;padding:8px}
 .view{display:none}.view.on{display:block}
 .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;margin:8px 0 12px}.cal>b{font-size:12px;color:var(--mut)}
 .cal button.d{aspect-ratio:1;border-radius:10px;background:#f0f0f4;color:var(--fg);padding:0;margin:0;font-size:15px;font-weight:500;position:relative}
@@ -32,10 +39,18 @@ details[open]>summary>.r::after{transform:translateY(-50%) rotate(-90deg)}.body{
 </style></head><body>
 <header><div><h1>🎟️ Anfield Tickets</h1><small id="gen">Loading…</small></div>
 <button class="burger" id="bg" aria-label="Menu" aria-expanded="false">☰</button>
-<nav id="menu"><a href="#dates">🏟️ Fixtures</a><a href="#alerts">🔔 Alerts</a><a href="#calendar">🗓️ Calendar</a></nav></header>
+<nav id="menu"><a href="#dates">🏟️ Fixtures</a><a href="#credits">🎫 Credits</a><a href="#alerts">🔔 Alerts</a><a href="#calendar">🗓️ Calendar</a></nav></header>
 <main>
 <section class="view" id="v-dates"><div class="card"><div class="row h"><h2 style="margin:0">Dates released</h2><button class="alt" id="ea" style="margin:0;padding:6px 10px;font-size:14px">Expand all</button></div><div id="dl" class="mut">Loading…</div></div>
 <div class="card"><h2>Waiting for info</h2><div id="wl"></div></div></section>
+<section class="view" id="v-credits">
+<div class="card"><div class="tabs" id="cr-tabs"></div></div>
+<div class="card"><h2>Credits</h2><div id="cr-sum"></div></div>
+<div class="card"><h2>Home games · tap to mark a ticket</h2><div id="cr-list"></div>
+<div class="row" style="border:0;gap:6px;flex-wrap:wrap;justify-content:flex-start"><input id="cr-opp" placeholder="Opponent" style="flex:1;min-width:120px"><select id="cr-comp"></select><button id="cr-add" style="margin:0">Add</button></div><div id="cr-q"></div></div>
+<div class="card"><details><summary><b>Adjust credits manually</b><span class="r"></span></summary><div class="body"><p class="mut">For credits from games not in the list, e.g. an earlier season.</p><div id="cr-adj"></div></div></details>
+<details><summary><b>Backup &amp; restore</b><span class="r"></span></summary><div class="body"><p class="mut">Credits are saved on this phone only. Copy this text somewhere safe; paste it back here and tap Restore to recover or move them.</p><textarea id="cr-json"></textarea><button id="cr-copy">Copy</button><button class="alt" id="cr-restore">Restore</button></div></details></div>
+</section>
 <section class="view" id="v-alerts"><div class="card"><h2>Alerts</h2><div id="astate" class="mut">…</div></div>
 <div class="card"><h2>Latest alerts</h2><div id="inbox" class="mut">None yet</div></div></section>
 <section class="view" id="v-calendar"><div class="card" id="calbox"></div>
@@ -49,7 +64,7 @@ const key=b=>Uint8Array.from(atob((b+'='.repeat((4-b.length%4)%4)).replace(/-/g,
 let cfg={},data={matches:[],alerts:[]},cm=null,sel=null;
 let opened=new Set();try{opened=new Set(JSON.parse(localStorage.getItem('open')||'[]'))}catch(e){}
 /* ---- menu + views ---- */
-const views=['dates','alerts','calendar'],menu=o=>{$('#menu').classList.toggle('open',o);$('#bg').setAttribute('aria-expanded',o);$('#bg').textContent=o?'✕':'☰'};
+const views=['dates','credits','alerts','calendar'],menu=o=>{$('#menu').classList.toggle('open',o);$('#bg').setAttribute('aria-expanded',o);$('#bg').textContent=o?'✕':'☰'};
 function route(){const v=views.includes(location.hash.slice(1))?location.hash.slice(1):'dates';
  views.forEach(x=>{$('#v-'+x).classList.toggle('on',x===v);$(`#menu a[href="#${x}"]`).classList.toggle('on',x===v)});menu(false);scrollTo(0,0)}
 $('#bg').onclick=e=>{e.stopPropagation();menu(!$('#menu').classList.contains('open'))};
@@ -59,6 +74,38 @@ const syncAll=()=>{const d=[...document.querySelectorAll('#dl details')];$('#ea'
 $('#dl').addEventListener('toggle',e=>{const k=e.target.dataset&&e.target.dataset.k;if(!k)return;e.target.open?opened.add(k):opened.delete(k);
  try{localStorage.setItem('open',JSON.stringify([...opened]))}catch(_){}syncAll()},true);
 $('#ea').onclick=()=>{const d=[...document.querySelectorAll('#dl details')],any=d.some(x=>!x.open);d.forEach(x=>x.open=any)};
+/* ---- credits (saved in this browser) ---- */
+const COMPS=['PL','FA Cup','League Cup','UCL'],uid=()=>Math.random().toString(36).slice(2,9);
+let cr={};try{cr=JSON.parse(localStorage.getItem('credits')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('credits',JSON.stringify(cr))}catch(e){}},sync=()=>$('#cr-json').value=JSON.stringify(cr);
+const seasonNow=()=>{const d=new Date(),y=d.getFullYear()%100;return d.getMonth()>=6?y:y-1},sname=n=>String(n%100).padStart(2,'0')+'/'+String((n+1)%100).padStart(2,'0');
+const G=n=>cr[sname(n)]||{fx:[],adj:{}},S=n=>cr[sname(n)]??={fx:[],adj:{}};let cs=seasonNow();
+const tally=n=>Object.fromEntries(COMPS.map(c=>[c,(G(n).adj[c]||0)+G(n).fx.filter(f=>f.comp===c&&f.got).length]));
+const compOf=u=>/champions-league/i.test(u)?'UCL':/league-cup|carabao/i.test(u)?'League Cup':/fa-cup/i.test(u)?'FA Cup':'PL',opp=n=>n.replace(/^liverpool\s+v\s+/i,'');
+function renderCredits(){
+ const cur=seasonNow(),a=tally(cs),b=tally(cs-1),tot=o=>COMPS.reduce((x,c)=>x+o[c],0),g=G(cs);
+ $('#cr-tabs').innerHTML=[cur-1,cur,cur+1].map(n=>`<button class="alt ${n===cs?'on':''}" data-s="${n}">${sname(n)}</button>`).join('');
+ $('#cr-sum').innerHTML=`<table class="tb"><tr><th></th><th>${sname(cs)}</th><th>${sname(cs-1)} &amp; ${sname(cs)}</th></tr>`+COMPS.map(c=>`<tr><td>${c}</td><td>${a[c]}</td><td>${a[c]+b[c]}</td></tr>`).join('')+`<tr class="tot"><td>Total</td><td>${tot(a)}</td><td>${tot(a)+tot(b)}</td></tr></table>`;
+ $('#cr-comp').innerHTML=COMPS.map(c=>`<option>${c}</option>`).join('');
+ $('#cr-list').innerHTML=g.fx.length?g.fx.map(f=>`<div class="row fx"><button class="chk ${f.got?'on':''}" data-a="t" data-i="${f.id}" aria-label="Ticket">${f.got?'✓':''}</button><span class="fo" data-a="t" data-i="${f.id}">${E(f.opp)}</span><select data-a="c" data-i="${f.id}">${COMPS.map(c=>`<option ${c===f.comp?'selected':''}>${c}</option>`).join('')}</select><button class="alt x" data-a="d" data-i="${f.id}" aria-label="Remove">✕</button></div>`).join(''):'<span class="mut">No games yet. Add this season’s home games below.</span>';
+ const have=new Set(Object.values(cr).flatMap(x=>x.fx.map(f=>f.u).filter(Boolean))),q=live().filter(m=>m.url&&!have.has(m.url));
+ $('#cr-q').innerHTML=q.length?'<p class="mut">Upcoming games, tap to add:</p>'+q.map(m=>`<button class="alt" data-q="${E(m.url)}">+ ${E(opp(m.name))} · ${compOf(m.url)}</button>`).join(''):'';
+ $('#cr-adj').innerHTML=COMPS.map(c=>`<div class="row"><span>${c}</span><span><button class="alt" data-j="${c}" data-d="-1">−</button> <b>${g.adj[c]||0}</b> <button class="alt" data-j="${c}" data-d="1">+</button></span></div>`).join('');
+}
+$('#v-credits').addEventListener('click',e=>{if(e.target.closest('select'))return;
+ const b=e.target.closest('[data-a],[data-s],[data-q],[data-j],#cr-add,#cr-copy,#cr-restore');if(!b)return;
+ const s=S(cs),f=b.dataset.i&&s.fx.find(x=>x.id===b.dataset.i),d=b.dataset;
+ if(d.s)cs=+d.s;
+ else if(d.a==='t'&&f)f.got=!f.got;
+ else if(d.a==='d'&&f){if(!confirm('Remove '+f.opp+'?'))return;s.fx=s.fx.filter(x=>x!==f)}
+ else if(d.q){const m=live().find(x=>x.url===d.q);if(m)s.fx.push({id:uid(),opp:opp(m.name),comp:compOf(m.url),got:false,u:m.url})}
+ else if(d.j)s.adj[d.j]=Math.max(0,(s.adj[d.j]||0)+ +d.d);
+ else if(b.id==='cr-add'){const v=$('#cr-opp').value.trim();if(!v)return;s.fx.push({id:uid(),opp:v,comp:$('#cr-comp').value,got:false});$('#cr-opp').value=''}
+ else if(b.id==='cr-copy'){navigator.clipboard&&navigator.clipboard.writeText($('#cr-json').value);b.textContent='Copied ✓';return}
+ else if(b.id==='cr-restore'){try{const o=JSON.parse($('#cr-json').value);if(!o||typeof o!=='object'||Array.isArray(o))throw 0;cr=o}catch(_){alert('That isn’t valid backup text.');return}}
+ else return;
+ save();sync();renderCredits()});
+$('#v-credits').addEventListener('change',e=>{const t=e.target,f=t.dataset.a==='c'&&S(cs).fx.find(x=>x.id===t.dataset.i);if(f){f.comp=t.value;save();sync();renderCredits()}});
 /* ---- calendar ---- */
 const live=()=>data.matches.filter(m=>!(m.kick&&new Date(m.kick).getTime()+108e5<Date.now()));   // hide games already played
 const dkey=d=>new Date(d).toLocaleDateString('en-CA',{timeZone:L});
@@ -91,7 +138,7 @@ async function load(){
   return `<div class="row ${e.iso&&!up?'past':''}"><span>${E(e.title)}</span><span class="r ${up?'up':''}">${e.iso?fmt(e.iso)+'<br><span class="mut">'+rel(e.iso)+'</span>':E(e.date)}</span></div>`}).join('')+'</div></details>').join(''):'Nothing released yet';
  syncAll();
  $('#wl').innerHTML=live().filter(m=>!m.entries.length).map(m=>`<div class="row"><a href="${E(m.url)}">${E(m.name)}</a><span class="mut">${E(m.kickoff)}</span></div>`).join('')||'<span class="mut">—</span>';
- renderCal();
+ renderCal();renderCredits();
 }
 /* ---- alerts ---- */
 async function alertsUI(){
@@ -111,5 +158,6 @@ async function alertsUI(){
 $('#cal').href='webcal://'+location.host+location.pathname.replace(/[^/]*$/,'')+'calendar.ics';
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');navigator.serviceWorker.addEventListener('message',load)}
 document.addEventListener('visibilitychange',()=>document.hidden||load());
+sync();renderCredits();
 load().then(alertsUI);
 </script></body></html>
