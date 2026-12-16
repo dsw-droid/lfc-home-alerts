@@ -321,6 +321,30 @@ def parse_dt(s: str) -> datetime | None:
         return None
 
 
+_KICK_RE = re.compile(r"(\d{1,2}):(\d{2})\s*/\s*([A-Za-z]{3})\w*\s+(\d{1,2})\s+([A-Za-z]{3})")
+_DOW = ("mon", "tue", "wed", "thu", "fri", "sat", "sun")
+
+
+def parse_kickoff(kickoff: str, now: datetime | None = None) -> datetime | None:
+    """'19:30/WED 2 DEC' (UK time, no year) -> aware UTC datetime. The year is the one where the weekday matches."""
+    m = _KICK_RE.search(kickoff or "")
+    if not m:
+        return None
+    hh, mm, dow, day, mon = m.groups()
+    month = _MONTHS.get(mon.lower())
+    if not month:
+        return None
+    now = now or datetime.now(timezone.utc)
+    for year in (now.year, now.year + 1, now.year - 1):
+        try:
+            d = datetime(year, month, int(day), int(hh), int(mm), tzinfo=LONDON)
+        except ValueError:
+            continue
+        if _DOW[d.weekday()] == dow.lower():
+            return d.astimezone(timezone.utc)
+    return None
+
+
 def _esc(s: str) -> str:
     return s.replace("\\", "\\\\").replace(";", "\\;").replace(",", "\\,").replace("\n", "\\n")
 
@@ -387,18 +411,23 @@ def write_calendar(state: dict) -> int:
     return data.count(b"BEGIN:VEVENT")
 
 
-def build_site_data(state: dict) -> dict:
-    cutoff = _fmt(datetime.now(timezone.utc) - timedelta(days=3))
+def build_site_data(state: dict, now: datetime | None = None) -> dict:
+    now = now or datetime.now(timezone.utc)
+    cutoff = _fmt(now - timedelta(days=3))
     matches = []
     for slug, rec in sorted(state.get("matches", {}).items()):
         if rec.get("last_seen", "9") < cutoff:   # no longer on the fixtures list
+            continue
+        kick = parse_kickoff(rec.get("kickoff", ""), now)
+        if kick and kick + timedelta(hours=3) < now:   # game has been played
             continue
         entries = []
         for title, date in rec.get("entries", {}).items():
             dt = parse_dt(date)
             entries.append({"title": title, "date": date, "iso": dt.strftime("%Y-%m-%dT%H:%M:%SZ") if dt else None})
         matches.append({"name": rec.get("name") or pretty_slug(slug), "kickoff": rec.get("kickoff", ""),
-                        "url": rec.get("url", ""), "entries": entries})
+                        "url": rec.get("url", ""), "entries": entries,
+                        "kick": kick.strftime("%Y-%m-%dT%H:%M:%SZ") if kick else None})
     checked = state.get("last_ok")
     return {"checked": datetime.strptime(checked, "%Y%m%dT%H%M%SZ").strftime("%Y-%m-%dT%H:%M:%SZ") if checked else None,
             "alerts": state.get("alerts", [])[:30], "matches": matches}
