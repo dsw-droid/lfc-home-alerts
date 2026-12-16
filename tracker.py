@@ -16,10 +16,12 @@ Usage:
   python tracker.py                 # normal run
   python tracker.py --dry-run       # print alerts, don't send, don't save state
   python tracker.py --test-notify   # send a test push and exit
+  python tracker.py --build-site    # write _site/ data (data.json, config.json, calendar.ics); no scraping
   python tracker.py --build-calendar  # rebuild calendar.ics from state.json (no scraping)
 
 Environment:
-  NTFY_TOPIC   (required) your private ntfy topic name
+  VAPID_SEED / PUSH_SUBSCRIPTION   app (web push) alerts - see the app's Alerts card
+  NTFY_TOPIC   (optional if using the app) your private ntfy topic name
   NTFY_SERVER  (optional) default https://ntfy.sh
   NTFY_TOKEN   (optional) access token if your topic is protected
   STATE_FILE   (optional) default state.json
@@ -28,6 +30,8 @@ Environment:
 from __future__ import annotations
 
 import argparse
+import base64
+import hashlib
 import json
 import os
 import re
@@ -47,6 +51,12 @@ MAX_FAILURES_BEFORE_ALERT = 4  # consecutive broken runs before you get a "track
 
 STATE_FILE = Path(os.environ.get("STATE_FILE", "state.json"))
 CALENDAR_FILE = Path(os.environ.get("CALENDAR_FILE", "calendar.ics"))
+SITE_DIR = Path(os.environ.get("SITE_DIR", "_site"))
+_REPO = os.environ.get("GITHUB_REPOSITORY", "")
+SITE_URL = os.environ.get("SITE_URL") or (
+    f"https://{_REPO.split('/')[0].lower()}.github.io/{_REPO.split('/')[1]}/" if "/" in _REPO else "")
+VAPID_SEED = os.environ.get("VAPID_SEED")                # any long random string; keys are derived from it
+PUSH_SUBSCRIPTION = os.environ.get("PUSH_SUBSCRIPTION")  # JSON copied from the app (one object or a list)
 ALARM_MINUTES = 15   # reminder before each calendar event (honoured by Apple/Outlook)
 EVENT_MINUTES = 30   # length of each calendar event
 LONDON = ZoneInfo("Europe/London")
@@ -216,17 +226,62 @@ def fetch_match(page, url: str) -> dict:
 # Notifications (ntfy)
 # --------------------------------------------------------------------------- #
 
+def vapid_keys(seed: str) -> tuple[str, str]:
+    """Derive a VAPID key pair from a secret seed -> (private_b64url, public_b64url)."""
+    from cryptography.hazmat.primitives import serialization
+    from cryptography.hazmat.primitives.asymmetric import ec
+    n = 0xFFFFFFFF00000000FFFFFFFFFFFFFFFFBCE6FAADA7179E84F3B9CAC2FC632551  # P-256 group order
+    d = int.from_bytes(hashlib.sha256(b"lfc-vapid:" + seed.encode()).digest(), "big") % (n - 1) + 1
+    pub = ec.derive_private_key(d, ec.SECP256R1()).public_key().public_bytes(
+        serialization.Encoding.X962, serialization.PublicFormat.UncompressedPoint)
+    b64 = lambda raw: base64.urlsafe_b64encode(raw).rstrip(b"=").decode()
+    return b64(d.to_bytes(32, "big")), b64(pub)
+
+
+def send_webpush(title: str, body: str) -> int:
+    """Push to every subscription in PUSH_SUBSCRIPTION. Never raises; returns the number delivered."""
+    if not (VAPID_SEED and PUSH_SUBSCRIPTION):
+        return 0
+    from py_vapid import Vapid02
+    from pywebpush import WebPushException, webpush
+    try:
+        subs = json.loads(PUSH_SUBSCRIPTION)
+    except ValueError:
+        print("PUSH_SUBSCRIPTION is not valid JSON", file=sys.stderr)
+        return 0
+    subs = subs if isinstance(subs, list) else [subs]
+    vapid = Vapid02.from_raw(vapid_keys(VAPID_SEED)[0].encode())
+    payload = json.dumps({"title": title, "body": body, "url": SITE_URL or "./"})
+    sent = 0
+    for sub in subs:
+        try:
+            webpush(sub, payload, vapid_private_key=vapid, ttl=86400, headers={"Urgency": "high"},
+                    vapid_claims={"sub": re.match(r"https://[^/]+", SITE_URL).group(0) if SITE_URL else "mailto:tracker@example.com"})
+            sent += 1
+        except WebPushException as e:
+            code = getattr(e.response, "status_code", None)
+            hint = " - subscription expired: re-enable alerts in the app and update PUSH_SUBSCRIPTION" if code in (404, 410) else ""
+            print(f"web push failed ({code}){hint}: {e}", file=sys.stderr)
+        except Exception as e:
+            print(f"web push error: {e}", file=sys.stderr)
+    return sent
+
+
 def notify(title: str, message: str, click: str | None = None, priority: int = 4,
            tags: list[str] | None = None) -> None:
-    if not NTFY_TOPIC:
-        raise SystemExit("NTFY_TOPIC is not set")
-    payload = {"topic": NTFY_TOPIC, "title": title, "message": message,
-               "priority": priority, "tags": tags or []}
-    if click:
-        payload["click"] = click
-    headers = {"Authorization": f"Bearer {NTFY_TOKEN}"} if NTFY_TOKEN else {}
-    r = requests.post(NTFY_SERVER, json=payload, headers=headers, timeout=20)
-    r.raise_for_status()
+    """Send via the app (web push) and/or ntfy, whichever are configured."""
+    use_push = bool(VAPID_SEED and PUSH_SUBSCRIPTION)
+    if not (NTFY_TOPIC or use_push):
+        raise SystemExit("Set VAPID_SEED + PUSH_SUBSCRIPTION (app alerts) and/or NTFY_TOPIC")
+    if NTFY_TOPIC:
+        payload = {"topic": NTFY_TOPIC, "title": title, "message": message,
+                   "priority": priority, "tags": tags or []}
+        if click:
+            payload["click"] = click
+        headers = {"Authorization": f"Bearer {NTFY_TOKEN}"} if NTFY_TOKEN else {}
+        requests.post(NTFY_SERVER, json=payload, headers=headers, timeout=20).raise_for_status()
+    if use_push:
+        send_webpush(title, message)
 
 
 def build_alert(name: str, kickoff: str, changes) -> tuple[str, str]:
@@ -332,6 +387,35 @@ def write_calendar(state: dict) -> int:
     return data.count(b"BEGIN:VEVENT")
 
 
+def build_site_data(state: dict) -> dict:
+    cutoff = _fmt(datetime.now(timezone.utc) - timedelta(days=3))
+    matches = []
+    for slug, rec in sorted(state.get("matches", {}).items()):
+        if rec.get("last_seen", "9") < cutoff:   # no longer on the fixtures list
+            continue
+        entries = []
+        for title, date in rec.get("entries", {}).items():
+            dt = parse_dt(date)
+            entries.append({"title": title, "date": date, "iso": dt.strftime("%Y-%m-%dT%H:%M:%SZ") if dt else None})
+        matches.append({"name": rec.get("name") or pretty_slug(slug), "kickoff": rec.get("kickoff", ""),
+                        "url": rec.get("url", ""), "entries": entries})
+    checked = state.get("last_ok")
+    return {"checked": datetime.strptime(checked, "%Y%m%dT%H%M%SZ").strftime("%Y-%m-%dT%H:%M:%SZ") if checked else None,
+            "alerts": state.get("alerts", [])[:30], "matches": matches}
+
+
+def write_site(state: dict) -> None:
+    """Write data.json, config.json and calendar.ics into the folder that gets published."""
+    SITE_DIR.mkdir(exist_ok=True)
+    write_calendar(state)
+    (SITE_DIR / "data.json").write_text(json.dumps(build_site_data(state), ensure_ascii=False))
+    pub = vapid_keys(VAPID_SEED)[1] if VAPID_SEED else None
+    (SITE_DIR / "config.json").write_text(json.dumps({"vapidPublicKey": pub}))
+    if CALENDAR_FILE.exists():
+        (SITE_DIR / "calendar.ics").write_bytes(CALENDAR_FILE.read_bytes())
+    print(f"site data written to {SITE_DIR}/ ({len(state.get('matches', {}))} matches known)")
+
+
 # --------------------------------------------------------------------------- #
 # State + main
 # --------------------------------------------------------------------------- #
@@ -403,6 +487,7 @@ def run(dry_run: bool) -> None:
                 rec.setdefault("updated", {})[title] = now_stamp
 
             rec.update(name=info["name"], kickoff=info["kickoff"], url=url)
+            rec["last_seen"] = now_stamp
             rec["entries"].update({t: e["date"] for t, e in info["entries"].items()})  # cumulative
             time.sleep(1.5)
         browser.close()
@@ -417,6 +502,8 @@ def run(dry_run: bool) -> None:
         print(f"\nALERT: {title}\n{msg}")
         if not dry_run:
             notify(title, msg, click=url, tags=["soccer", "ticket"])
+        state.setdefault("alerts", []).insert(0, {"t": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "title": title, "msg": msg})
+        del state["alerts"][50:]
 
     if first_run and not dry_run:
         with_info = sum(1 for m in matches.values() if m["entries"])
@@ -425,7 +512,7 @@ def run(dry_run: bool) -> None:
                "(not alerted). You'll be pinged when new info appears or dates change.",
                priority=3, tags=["white_check_mark"])
 
-    state.update(initialised=True, consecutive_failures=0, last_total_entries=total_entries)
+    state.update(initialised=True, consecutive_failures=0, last_total_entries=total_entries, last_ok=now_stamp)
     if not dry_run:
         save_state(state)
         print(f"calendar.ics: {write_calendar(state)} events")
@@ -435,9 +522,13 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--dry-run", action="store_true", help="print alerts; don't send or save state")
     ap.add_argument("--test-notify", action="store_true", help="send a test push and exit")
+    ap.add_argument("--build-site", action="store_true", help="write calendar + site data files from state.json and exit")
     ap.add_argument("--build-calendar", action="store_true", help="rebuild calendar.ics from state.json and exit")
     args = ap.parse_args()
 
+    if args.build_site:
+        write_site(load_state())
+        return
     if args.build_calendar:
         print(f"calendar.ics: {write_calendar(load_state())} events")
         return

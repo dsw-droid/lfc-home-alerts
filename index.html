@@ -1,0 +1,61 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>LFC Tickets</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="LFC Tickets"><meta name="theme-color" content="#c8102e">
+<style>
+:root{--bg:#0f0f12;--card:#1a1a20;--fg:#f3f3f5;--mut:#9a9aa6;--red:#c8102e;--grn:#2fb36b;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.4 -apple-system,system-ui,sans-serif;padding-bottom:env(safe-area-inset-bottom)}
+header{background:var(--red);padding:calc(14px + env(safe-area-inset-top)) 16px 14px}h1{margin:0;font-size:20px}header small{opacity:.85}
+main{padding:12px;max-width:640px;margin:0 auto}.card{background:var(--card);border-radius:14px;padding:14px;margin:0 0 12px}
+h2{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin:0 0 8px}
+button,.btn{background:var(--red);color:#fff;border:0;border-radius:10px;padding:10px 14px;font:inherit;font-weight:600;text-decoration:none;display:inline-block;margin:4px 6px 0 0}
+.alt{background:#2a2a33!important}.row{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid #2a2a33}
+.row.h{border-top:0;padding-bottom:2px}.mut{color:var(--mut);font-size:14px}.up{color:var(--grn);font-weight:600}.past{opacity:.5}.r{text-align:right}
+textarea{width:100%;height:90px;background:#101014;color:var(--fg);border:1px solid #333;border-radius:8px;font:12px monospace;padding:8px}a{color:#ff6b81}
+</style></head><body>
+<header><h1>🎟️ Anfield Tickets</h1><small id="gen">Loading…</small></header>
+<main>
+<div class="card"><h2>Alerts</h2><div id="astate" class="mut">…</div></div>
+<div class="card"><h2>Latest alerts</h2><div id="inbox" class="mut">None yet</div></div>
+<div class="card"><h2>Dates released</h2><div id="dates" class="mut">Loading…</div></div>
+<div class="card"><h2>Waiting for info</h2><div id="wait" class="mut"></div></div>
+<div class="card"><h2>Calendar</h2><a class="btn" id="cal">Subscribe to calendar</a><p class="mut">Every date, with a reminder. Updates itself.</p></div>
+</main>
+<script>
+const $=s=>document.querySelector(s),E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=i=>new Date(i).toLocaleString('en-GB',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',timeZone:'Europe/London'});
+const rel=i=>{const m=(new Date(i)-Date.now())/6e4,a=Math.abs(m),n=a<60?[a,'min']:a<1440?[a/60,'hr']:[a/1440,'day'],r=Math.round(n[0]),t=r+' '+n[1]+(r==1?'':'s');return m>=0?'in '+t:t+' ago'};
+const key=b=>Uint8Array.from(atob((b+'='.repeat((4-b.length%4)%4)).replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+let cfg={},data={matches:[],alerts:[]};
+async function load(){
+ try{[data,cfg]=await Promise.all(['data.json','config.json'].map(f=>fetch(f,{cache:'no-store'}).then(r=>r.json())))}
+ catch(e){$('#gen').textContent='Could not load data';return}
+ $('#gen').textContent=data.checked?'Last checked LFC '+rel(data.checked):'Waiting for first check';
+ $('#inbox').innerHTML=data.alerts.length?data.alerts.map(a=>`<div class="row"><span><b>${E(a.title)}</b><br><span class="mut">${E(a.msg).replace(/\n/g,'<br>')}</span></span><span class="mut r">${rel(a.t)}</span></div>`).join(''):'None yet';
+ const now=Date.now(),soon=m=>{const u=m.entries.filter(e=>e.iso&&new Date(e.iso)>now).map(e=>+new Date(e.iso));return u.length?Math.min(...u):Infinity};
+ const with_=data.matches.filter(m=>m.entries.length).sort((a,b)=>soon(a)-soon(b));
+ $('#dates').innerHTML=with_.length?with_.map(m=>`<div class="row h"><a href="${E(m.url)}"><b>${E(m.name)}</b></a><span class="mut">${E(m.kickoff)}</span></div>`+m.entries.map(e=>{const up=e.iso&&new Date(e.iso)>now;
+  return `<div class="row ${e.iso&&!up?'past':''}"><span>${E(e.title)}</span><span class="r ${up?'up':''}">${e.iso?fmt(e.iso)+'<br><span class="mut">'+rel(e.iso)+'</span>':E(e.date)}</span></div>`}).join('')+'<br>').join(''):'Nothing released yet';
+ $('#wait').innerHTML=data.matches.filter(m=>!m.entries.length).map(m=>`<div class="row"><a href="${E(m.url)}">${E(m.name)}</a><span class="mut">${E(m.kickoff)}</span></div>`).join('')||'—';
+}
+async function alertsUI(){
+ const box=$('#astate'),ios=/iPhone|iPad/.test(navigator.userAgent),app=navigator.standalone||matchMedia('(display-mode: standalone)').matches;
+ if(!('serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window)||(ios&&!app)){
+  box.innerHTML='To get alerts here, tap <b>Share</b> → <b>Add to Home Screen</b>, then open the app from your home screen (iOS 16.4+).';return}
+ if(!cfg.vapidPublicKey){box.innerHTML='Push isn’t set up yet: add the <b>VAPID_SEED</b> secret in GitHub.';return}
+ const reg=await navigator.serviceWorker.ready;let sub=await reg.pushManager.getSubscription();
+ const code=s=>{$('#code').innerHTML='<p class="mut">Copy this into a GitHub secret called <b>PUSH_SUBSCRIPTION</b> (Settings → Secrets and variables → Actions). For several devices, use a JSON list.</p><textarea readonly id="ta"></textarea><button id="cp">Copy</button>';
+  $('#ta').value=JSON.stringify(s);$('#cp').onclick=()=>{$('#ta').select();navigator.clipboard&&navigator.clipboard.writeText($('#ta').value);$('#cp').textContent='Copied ✓'}};
+ box.innerHTML=(sub?'<p class="up">✓ This device is subscribed</p><button class="alt" id="shw">Show setup code</button>':'<button id="en">Enable alerts</button>')+'<button class="alt" id="tst">Test notification</button><div id="code"></div>';
+ if(sub)$('#shw').onclick=()=>code(sub);
+ else $('#en').onclick=async()=>{if(await Notification.requestPermission()!=='granted'){$('#code').textContent='Blocked: allow notifications for LFC Tickets in iPhone Settings → Notifications.';return}
+  sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:key(cfg.vapidPublicKey)});await alertsUI();code(sub)};
+ $('#tst').onclick=async()=>{if(Notification.permission!=='granted'&&await Notification.requestPermission()!=='granted')return;reg.showNotification('Test alert',{body:'Notifications work on this device.',icon:'icon-192.png'})};
+}
+$('#cal').href='webcal://'+location.host+location.pathname.replace(/[^/]*$/,'')+'calendar.ics';
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');navigator.serviceWorker.addEventListener('message',load)}
+document.addEventListener('visibilitychange',()=>document.hidden||load());
+load().then(alertsUI);
+</script></body></html>
