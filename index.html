@@ -5,24 +5,24 @@
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="LFC Tickets"><meta name="theme-color" content="#c8102e">
 <style>
-:root{--bg:#0f0f12;--card:#1a1a20;--fg:#f3f3f5;--mut:#9a9aa6;--red:#c8102e;--grn:#2fb36b;color-scheme:dark}
+:root{--bg:#f4f4f6;--card:#fff;--fg:#1a1a1f;--mut:#6b6b78;--red:#c8102e;--grn:#1e8e4e;color-scheme:light}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.4 -apple-system,system-ui,sans-serif;padding-bottom:env(safe-area-inset-bottom)}
 header{background:var(--red);padding:calc(12px + env(safe-area-inset-top)) 14px 12px 16px;position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between}
 h1{margin:0;font-size:20px}header small{opacity:.85}
-main{padding:12px;max-width:640px;margin:0 auto}.card{background:var(--card);border-radius:14px;padding:14px;margin:0 0 12px}
+main{padding:12px;max-width:640px;margin:0 auto}.card{background:var(--card);border-radius:14px;padding:14px;margin:0 0 12px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
 h2{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin:0 0 8px}
 button,.btn{background:var(--red);color:#fff;border:0;border-radius:10px;padding:10px 14px;font:inherit;font-weight:600;text-decoration:none;display:inline-block;margin:4px 6px 0 0}
-.alt{background:#2a2a33!important}.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:7px 0;border-top:1px solid #2a2a33}
+.alt{background:#ececf1!important;color:var(--fg)}.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:7px 0;border-top:1px solid #e8e8ee}
 .row.h{border-top:0;padding-bottom:2px}.mut{color:var(--mut);font-size:14px}.up{color:var(--grn);font-weight:600}.past{opacity:.5}.r{text-align:right}
-textarea{width:100%;height:90px;background:#101014;color:var(--fg);border:1px solid #333;border-radius:8px;font:12px monospace;padding:8px}a{color:#ff6b81}
+textarea{width:100%;height:90px;background:#f4f4f6;color:var(--fg);border:1px solid #d5d5dd;border-radius:8px;font:12px monospace;padding:8px}a{color:var(--red)}
 .burger{background:rgba(255,255,255,.2);font-size:22px;line-height:1;padding:8px 13px;margin:0}
-#menu{display:none;position:absolute;right:12px;top:calc(100% - 4px);background:var(--card);border-radius:12px;box-shadow:0 8px 28px #000c;min-width:210px;overflow:hidden}
-#menu.open{display:block}#menu a{display:block;padding:14px 16px;color:var(--fg);text-decoration:none;border-top:1px solid #2a2a33}
-#menu a:first-child{border-top:0}#menu a.on{background:#2a2a33;font-weight:700}
+#menu{display:none;position:absolute;right:12px;top:calc(100% - 4px);background:var(--card);border-radius:12px;box-shadow:0 8px 28px rgba(0,0,0,.2);min-width:210px;overflow:hidden}
+#menu.open{display:block}#menu a{display:block;padding:14px 16px;color:var(--fg);text-decoration:none;border-top:1px solid #e8e8ee}
+#menu a:first-child{border-top:0}#menu a.on{background:#f0f0f4;font-weight:700}
 .view{display:none}.view.on{display:block}
 .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;margin:8px 0 12px}.cal>b{font-size:12px;color:var(--mut)}
-.cal button.d{aspect-ratio:1;border-radius:10px;background:#101014;color:var(--fg);padding:0;margin:0;font-size:15px;font-weight:500;position:relative}
-.d.t{outline:2px solid var(--red)}.cal button.d.s{background:var(--red)}
+.cal button.d{aspect-ratio:1;border-radius:10px;background:#f0f0f4;color:var(--fg);padding:0;margin:0;font-size:15px;font-weight:500;position:relative}
+.d.t{outline:2px solid var(--red)}.cal button.d.s{background:var(--red);color:#fff}
 .d i{position:absolute;bottom:5px;left:50%;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--grn)}.d.s i{background:#fff}
 </style></head><body>
 <header><div><h1>🎟️ Anfield Tickets</h1><small id="gen">Loading…</small></div>
