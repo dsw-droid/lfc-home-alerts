@@ -31,6 +31,7 @@ details[open]>summary>.r::after{transform:translateY(-50%) rotate(-90deg)}.body{
 .fx{justify-content:flex-start}.fo{flex:1;font-weight:600}.x{padding:6px 10px;margin:0}
 .chk{width:36px;height:36px;padding:0;margin:0;border-radius:10px;background:#ececf1;color:#fff;font-size:20px}.chk.on{background:var(--grn)}
 select,input{font:inherit;color:var(--fg);background:#f4f4f6;border:1px solid #d5d5dd;border-radius:8px;padding:8px}
+#cr-tabs button{padding:10px 2px;font-size:14px}#cr-sum .tb{margin-bottom:14px}
 .view{display:none}.view.on{display:block}
 .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;margin:8px 0 12px}.cal>b{font-size:12px;color:var(--mut)}
 .cal button.d{aspect-ratio:1;border-radius:10px;background:#f0f0f4;color:var(--fg);padding:0;margin:0;font-size:15px;font-weight:500;position:relative}
@@ -46,7 +47,7 @@ select,input{font:inherit;color:var(--fg);background:#f4f4f6;border:1px solid #d
 <section class="view" id="v-credits">
 <div class="card"><div class="tabs" id="cr-tabs"></div></div>
 <div class="card"><h2>Credits</h2><div id="cr-sum"></div></div>
-<div class="card"><h2>Home games · tap to mark a ticket</h2><div id="cr-list"></div>
+<div class="card"><h2>Games · tap to mark a ticket</h2><div class="tabs" id="cr-ven"></div><div id="cr-list"></div>
 <div class="row" style="border:0;gap:6px;flex-wrap:wrap;justify-content:flex-start"><input id="cr-opp" placeholder="Opponent" style="flex:1;min-width:120px"><select id="cr-comp"></select><button id="cr-add" style="margin:0">Add</button></div><div id="cr-q"></div></div>
 <div class="card"><details><summary><b>Adjust credits manually</b><span class="r"></span></summary><div class="body"><p class="mut">For credits from games not in the list, e.g. an earlier season.</p><div id="cr-adj"></div></div></details>
 <details><summary><b>Backup &amp; restore</b><span class="r"></span></summary><div class="body"><p class="mut">Credits are saved on this phone only. Copy this text somewhere safe; paste it back here and tap Restore to recover or move them.</p><textarea id="cr-json"></textarea><button id="cr-copy">Copy</button><button class="alt" id="cr-restore">Restore</button></div></details></div>
@@ -80,27 +81,45 @@ let cr={};try{cr=JSON.parse(localStorage.getItem('credits')||'{}')}catch(e){}
 const save=()=>{try{localStorage.setItem('credits',JSON.stringify(cr))}catch(e){}},sync=()=>$('#cr-json').value=JSON.stringify(cr);
 const seasonNow=()=>{const d=new Date(),y=d.getFullYear()%100;return d.getMonth()>=6?y:y-1},sname=n=>String(n%100).padStart(2,'0')+'/'+String((n+1)%100).padStart(2,'0');
 const G=n=>cr[sname(n)]||{fx:[],adj:{}},S=n=>cr[sname(n)]??={fx:[],adj:{}};let cs=seasonNow();
-const tally=n=>Object.fromEntries(COMPS.map(c=>[c,(G(n).adj[c]||0)+G(n).fx.filter(f=>f.comp===c&&f.got).length]));
+/* Multi-year loyalty: rolling 3 seasons, kept separately for each competition, home and away.
+   Home and PL away start at 25/26; cup away already counts from 23/24. */
+let ven='home';
+const V=()=>cs<25?'away':ven,K=(c,v)=>v==='away'?c+':away':c,nm=c=>c==='UCL'?'Europe':c;
+const tally=(n,c,v)=>(G(n).adj[K(c,v)]||0)+G(n).fx.filter(f=>f.comp===c&&!!f.away===(v==='away')&&f.got).length;
+const counted=(n,c,v)=>[n-2,n-1,n].filter(x=>x>=(v==='away'&&c!=='PL'?23:25));
+const balance=(n,c,v)=>counted(n,c,v).reduce((t,x)=>t+tally(x,c,v),0);
+const span=a=>a.length>1?sname(a[0])+' to '+sname(a[a.length-1]):sname(a[0])+' only';
+const opts=(list,on)=>list.map(c=>`<option value="${c}" ${c===on?'selected':''}>${nm(c)}</option>`).join('');
 const compOf=u=>/champions-league/i.test(u)?'UCL':/league-cup|carabao/i.test(u)?'League Cup':/fa-cup/i.test(u)?'FA Cup':'PL',opp=n=>n.replace(/^liverpool\s+v\s+/i,'');
 function renderCredits(){
- const cur=seasonNow(),a=tally(cs),b=tally(cs-1),tot=o=>COMPS.reduce((x,c)=>x+o[c],0),g=G(cs);
- $('#cr-tabs').innerHTML=[cur-1,cur,cur+1].map(n=>`<button class="alt ${n===cs?'on':''}" data-s="${n}">${sname(n)}</button>`).join('');
- $('#cr-sum').innerHTML=`<table class="tb"><tr><th></th><th>${sname(cs)}</th><th>${sname(cs-1)} &amp; ${sname(cs)}</th></tr>`+COMPS.map(c=>`<tr><td>${c}</td><td>${a[c]}</td><td>${a[c]+b[c]}</td></tr>`).join('')+`<tr class="tot"><td>Total</td><td>${tot(a)}</td><td>${tot(a)+tot(b)}</td></tr></table>`;
- $('#cr-comp').innerHTML=COMPS.map(c=>`<option>${c}</option>`).join('');
- $('#cr-list').innerHTML=g.fx.length?g.fx.map(f=>`<div class="row fx"><button class="chk ${f.got?'on':''}" data-a="t" data-i="${f.id}" aria-label="Ticket">${f.got?'✓':''}</button><span class="fo" data-a="t" data-i="${f.id}">${E(f.opp)}</span><select data-a="c" data-i="${f.id}">${COMPS.map(c=>`<option ${c===f.comp?'selected':''}>${c}</option>`).join('')}</select><button class="alt x" data-a="d" data-i="${f.id}" aria-label="Remove">✕</button></div>`).join(''):'<span class="mut">No games yet. Add this season’s home games below.</span>';
+ const cur=seasonNow(),g=G(cs),early=cs<25,v=V(),comps=early?COMPS.slice(1):COMPS;
+ $('#cr-tabs').innerHTML=Array.from({length:cur+2-Math.max(23,cur-3)},(_,i)=>Math.max(23,cur-3)+i).map(n=>`<button class="alt ${n===cs?'on':''}" data-s="${n}">${sname(n)}</button>`).join('');
+ const table=side=>{const sum=f=>comps.reduce((t,c)=>t+f(c),0),one=c=>tally(cs,c,side),all=c=>balance(cs,c,side);
+  return `<table class="tb"><tr><th>${side==='home'?'Home':'Away'}</th><th>${sname(cs)} games</th>${early?'':'<th>Balance</th>'}</tr>`
+  +comps.map(c=>`<tr><td>${nm(c)}</td><td>${one(c)}</td>${early?'':`<td><b>${all(c)}</b></td>`}</tr>`).join('')
+  +`<tr class="tot"><td>Total</td><td>${sum(one)}</td>${early?'':`<td>${sum(all)}</td>`}</tr></table>`};
+ let note=`Only cup away credits from ${sname(cs)} still count.`;
+ if(!early){const a=span(counted(cs,'PL','home')),b=span(counted(cs,'FA Cup','away'));
+  note=`Balance is your Credit Balance for ${sname(cs+1)}, based on the games you’ve ticked. It counts ${a}${a===b?'':`, except cup away games, which count ${b}`}.`}
+ $('#cr-sum').innerHTML=(early?'':table('home'))+table('away')+`<p class="mut">${note}</p>`;
+ $('#cr-ven').innerHTML=early?'':['home','away'].map(x=>`<button class="alt ${x===v?'on':''}" data-v="${x}">${x==='home'?'Home':'Away'}</button>`).join('');
+ $('#cr-comp').innerHTML=opts(comps);
+ const list=g.fx.filter(f=>!!f.away===(v==='away'));
+ $('#cr-list').innerHTML=list.length?list.map(f=>`<div class="row fx"><button class="chk ${f.got?'on':''}" data-a="t" data-i="${f.id}" aria-label="Ticket">${f.got?'✓':''}</button><span class="fo" data-a="t" data-i="${f.id}">${E(f.opp)}</span><select data-a="c" data-i="${f.id}">${opts(COMPS,f.comp)}</select><button class="alt x" data-a="d" data-i="${f.id}" aria-label="Remove">✕</button></div>`).join(''):`<p class="mut">No ${v} games for ${sname(cs)} yet. Add them below.</p>`;
  const have=new Set(Object.values(cr).flatMap(x=>x.fx.map(f=>f.u).filter(Boolean))),q=live().filter(m=>m.url&&!have.has(m.url));
- $('#cr-q').innerHTML=q.length?'<p class="mut">Upcoming games, tap to add:</p>'+q.map(m=>`<button class="alt" data-q="${E(m.url)}">+ ${E(opp(m.name))} · ${compOf(m.url)}</button>`).join(''):'';
- $('#cr-adj').innerHTML=COMPS.map(c=>`<div class="row"><span>${c}</span><span><button class="alt" data-j="${c}" data-d="-1">−</button> <b>${g.adj[c]||0}</b> <button class="alt" data-j="${c}" data-d="1">+</button></span></div>`).join('');
+ $('#cr-q').innerHTML=v==='home'&&!early&&q.length?'<p class="mut">Upcoming games, tap to add:</p>'+q.map(m=>`<button class="alt" data-q="${E(m.url)}">+ ${E(opp(m.name))} · ${nm(compOf(m.url))}</button>`).join(''):'';
+ $('#cr-adj').innerHTML=(early?['away']:['home','away']).flatMap(x=>comps.map(c=>{const k=K(c,x);return `<div class="row"><span>${nm(c)} ${x}</span><span><button class="alt" data-j="${k}" data-d="-1">−</button> <b>${g.adj[k]||0}</b> <button class="alt" data-j="${k}" data-d="1">+</button></span></div>`})).join('');
 }
 $('#v-credits').addEventListener('click',e=>{if(e.target.closest('select'))return;
- const b=e.target.closest('[data-a],[data-s],[data-q],[data-j],#cr-add,#cr-copy,#cr-restore');if(!b)return;
+ const b=e.target.closest('[data-a],[data-s],[data-v],[data-q],[data-j],#cr-add,#cr-copy,#cr-restore');if(!b)return;
  const s=S(cs),f=b.dataset.i&&s.fx.find(x=>x.id===b.dataset.i),d=b.dataset;
  if(d.s)cs=+d.s;
+ else if(d.v)ven=d.v;
  else if(d.a==='t'&&f)f.got=!f.got;
  else if(d.a==='d'&&f){if(!confirm('Remove '+f.opp+'?'))return;s.fx=s.fx.filter(x=>x!==f)}
  else if(d.q){const m=live().find(x=>x.url===d.q);if(m)s.fx.push({id:uid(),opp:opp(m.name),comp:compOf(m.url),got:false,u:m.url})}
  else if(d.j)s.adj[d.j]=Math.max(0,(s.adj[d.j]||0)+ +d.d);
- else if(b.id==='cr-add'){const v=$('#cr-opp').value.trim();if(!v)return;s.fx.push({id:uid(),opp:v,comp:$('#cr-comp').value,got:false});$('#cr-opp').value=''}
+ else if(b.id==='cr-add'){const v=$('#cr-opp').value.trim();if(!v)return;s.fx.push({id:uid(),opp:v,comp:$('#cr-comp').value,got:false,away:V()==='away'});$('#cr-opp').value=''}
  else if(b.id==='cr-copy'){navigator.clipboard&&navigator.clipboard.writeText($('#cr-json').value);b.textContent='Copied ✓';return}
  else if(b.id==='cr-restore'){try{const o=JSON.parse($('#cr-json').value);if(!o||typeof o!=='object'||Array.isArray(o))throw 0;cr=o}catch(_){alert('That isn’t valid backup text.');return}}
  else return;
