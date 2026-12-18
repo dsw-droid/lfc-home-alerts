@@ -1,6 +1,11 @@
 {
   "alerts": [
     {
+      "msg": "• Additional Members Sale: Fri 18 Dec 2026, 11:00am → Fri 18 Dec 2026, 15:00pm (CHANGED)\n• Additional Members Sale #2: Fri 18 Dec 2026, 15:00pm → Fri 18 Dec 2026, 11:00am (CHANGED)",
+      "t": "2026-12-18T15:08:33Z",
+      "title": "Liverpool v Tottenham Hotspur – ticket info (Sat 19 Dec)"
+    },
+    {
       "msg": "• Additional Members Sale: Mon 14 Dec 2026, 11:00am → Fri 18 Dec 2026, 11:00am (CHANGED)\n• Additional Members Sale #2: Thu 17 Dec 2026, 08:15am → Fri 18 Dec 2026, 15:00pm (CHANGED)",
       "t": "2026-12-18T12:06:08Z",
       "title": "Liverpool v Tottenham Hotspur – ticket info (Sat 19 Dec)"
@@ -13,7 +18,7 @@
   ],
   "consecutive_failures": 0,
   "initialised": true,
-  "last_ok": "20261218T141513Z",
+  "last_ok": "20261218T150735Z",
   "last_total_entries": 52,
   "matches": {
     "liverpool-champions-league-fc-porto-202627": {
@@ -34,7 +39,7 @@
     "liverpool-champions-league-rc-lens-202627": {
       "entries": {},
       "kickoff": "20:00 / WED 27 JAN",
-      "last_seen": "20261218T141513Z",
+      "last_seen": "20261218T150735Z",
       "name": "Liverpool v RC Lens",
       "url": "https://www.liverpoolfc.com/tickets/match/liverpool-champions-league-rc-lens-202627"
     },
@@ -46,7 +51,7 @@
         "All Red Members who require a wheelchair bay or ambulant seating ONLY": "Mon 9 Nov 2026, 13:00pm"
       },
       "kickoff": "20:00 / WED 3 MAR",
-      "last_seen": "20261218T141513Z",
+      "last_seen": "20261218T150735Z",
       "name": "Liverpool v Aston Villa",
       "url": "https://www.liverpoolfc.com/tickets/match/liverpool-v-aston-villa-2026-27"
     },
@@ -59,7 +64,7 @@
         "All Red Members who require a wheelchair bay or ambulant seating ONLY #2": "Mon 9 Nov 2026, 13:00pm"
       },
       "kickoff": "16:00 / SUN 30 MAY",
-      "last_seen": "20261218T141513Z",
+      "last_seen": "20261218T150735Z",
       "name": "Liverpool v Bournemouth",
       "url": "https://www.liverpoolfc.com/tickets/match/liverpool-v-bournemouth-2026-27"
     },
@@ -89,7 +94,7 @@
         "All Red Members who require a wheelchair bay or ambulant seating ONLY #2": "Mon 9 Nov 2026, 13:00pm"
       },
       "kickoff": "15:00 / SAT 15 MAY",
-      "last_seen": "20261218T141513Z",
+      "last_seen": "20261218T150735Z",
       "name": "Liverpool v Brentford",
       "url": "https://www.liverpoolfc.com/tickets/match/liverpool-v-brentford-2026-27"
     },
@@ -102,7 +107,7 @@
         "All Red Members who require a wheelchair bay or ambulant seating ONLY #2": "Mon 9 Nov 2026, 13:00pm"
       },
       "kickoff": "15:00 / SAT 1 MAY",
-      "last_seen": "20261218T141513Z",
+      "last_seen": "20261218T150735Z",
       "name": "Liverpool v Chelsea",
       "url": "https://www.liverpoolfc.com/tickets/match/liverpool-v-chelsea-2026-27"
     },
@@ -120,7 +125,7 @@
         "Young Adult Area Ballot": "Wed 16 Dec 2026, 10:00am"
       },
       "kickoff": "15:00 / SAT 2 JAN",
-      "last_seen": "20261218T141513Z",
+      "last_seen": "20261218T150735Z",
       "name": "Liverpool v Coventry City",
       "url": "https://www.liverpoolfc.com/tickets/match/liverpool-v-coventry-english-premier-league-20270201"
     },
@@ -133,7 +138,7 @@
         "All Red Members who require a wheelchair bay or ambulant seating ONLY #2": "Mon 9 Nov 2026, 13:00pm"
       },
       "kickoff": "15:00 / SAT 16 JAN",
-      "last_seen": "20261218T141513Z",
+      "last_seen": "20261218T150735Z",
       "name": "Liverpool v Crystal Palace",
       "url": "https://www.liverpoolfc.com/tickets/match/liverpool-v-crystal-palace-2026-27"
     },
@@ -158,7 +163,7 @@
         "All Red Members who require a wheelchair bay or ambulant seating ONLY #2": "Mon 9 Nov 2026, 13:00pm"
       },
       "kickoff": "12:30 / SAT 30 JAN",
-      "last_seen": "20261218T141513Z",
+      "last_seen": "20261218T150735Z",
       "name": "Liverpool v Everton",
       "url": "https://www.liverpoolfc.com/tickets/match/liverpool-v-everton-english-premier-league-20270130"
     },
@@ -180,7 +185,7 @@
         "All Red Members who require a wheelchair bay or ambulant seating ONLY #2": "Mon 9 Nov 2026, 13:00pm"
       },
       "kickoff": "15:00 / SAT 20 FEB",
-      "last_seen": "20261218T141513Z",
+      "last_seen": "20261218T150735Z",
       "name": "Liverpool v Hull City",
       "url": "https://www.liverpoolfc.com/tickets/match/liverpool-v-hull-city-2026-27"
     },
@@ -193,7 +198,7 @@
         "All Red Members who require a wheelchair bay or ambulant seating ONLY #2": "Mon 9 Nov 2026, 13:00pm"
       },
       "kickoff": "15:00 / SAT 13 MAR",
-      "last_seen": "20261218T141513Z",
+      "last_seen": "20261218T150735Z",
       "name": "Liverpool v Ipswich Town",
       "url": "https://www.liverpoolfc.com/tickets/match/liverpool-v-ipswich-2026-27"
     },
@@ -251,7 +256,7 @@
         "All Red Members who require a wheelchair bay or ambulant seating ONLY #2": "Mon 9 Nov 2026, 13:00pm"
       },
       "kickoff": "15:00 / SAT 10 APR",
-      "last_seen": "20261218T141513Z",
+      "last_seen": "20261218T150735Z",
       "name": "Liverpool v Newcastle United",
       "url": "https://www.liverpoolfc.com/tickets/match/liverpool-v-newcastle-united-2026-27"
     },
@@ -271,8 +276,8 @@
     },
     "liverpool-v-tottenham-hotspur-english-premier-league-20261219": {
       "entries": {
-        "Additional Members Sale": "Fri 18 Dec 2026, 11:00am",
-        "Additional Members Sale #2": "Fri 18 Dec 2026, 15:00pm",
+        "Additional Members Sale": "Fri 18 Dec 2026, 15:00pm",
+        "Additional Members Sale #2": "Fri 18 Dec 2026, 11:00am",
         "Additional Members Sale #3": "Fri 18 Dec 2026, 11:00am",
         "Additional Members Sale #4": "Fri 18 Dec 2026, 15:00pm",
         "Additional Members Sale Registration": "Tue 8 Dec 2026, 11:00am",
@@ -286,11 +291,11 @@
         "Young Adult Area Ballot": "Tue 8 Dec 2026, 10:00am"
       },
       "kickoff": "17:30 / SAT 19 DEC",
-      "last_seen": "20261218T141513Z",
+      "last_seen": "20261218T150735Z",
       "name": "Liverpool v Tottenham Hotspur",
       "updated": {
-        "Additional Members Sale": "20261218T120506Z",
-        "Additional Members Sale #2": "20261218T120506Z",
+        "Additional Members Sale": "20261218T150735Z",
+        "Additional Members Sale #2": "20261218T150735Z",
         "Additional Members Sale #3": "20261217T112635Z",
         "Additional Members Sale #4": "20261217T112635Z",
         "All Red Members who require a Wheelchair Bay": "20261215T121809Z"
