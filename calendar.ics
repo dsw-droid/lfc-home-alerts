@@ -2603,27 +2603,6 @@ END:VALARM
 END:VEVENT
 BEGIN:VEVENT
 UID:liverpool-v-tottenham-hotspur-english-premier-league-20261219--addition
- al-members-sale@lfc-ticket-tracker
-DTSTAMP:20261218T150735Z
-LAST-MODIFIED:20261218T150735Z
-SEQUENCE:506347
-DTSTART:20261218T150000Z
-DTEND:20261218T153000Z
-SUMMARY:🎟️ Liverpool v Tottenham Hotspur: Additional Members Sale
-DESCRIPTION:Additional Members Sale for Liverpool v Tottenham Hotspur (kick
- -off 17:30 / SAT 19 DEC).\nStart time as listed on the LFC match page. Clo
- sing time and eligibility are on the page:\nhttps://www.liverpoolfc.com/ti
- ckets/match/liverpool-v-tottenham-hotspur-english-premier-league-20261219
-URL:https://www.liverpoolfc.com/tickets/match/liverpool-v-tottenham-hotspur
- -english-premier-league-20261219
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🎟️ Liverpool v Tottenham Hotspur: Additional Members Sale
-TRIGGER:-PT15M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
-UID:liverpool-v-tottenham-hotspur-english-premier-league-20261219--addition
  al-members-sale-2@lfc-ticket-tracker
 DTSTAMP:20261218T160022Z
 LAST-MODIFIED:20261218T160022Z
@@ -2642,6 +2621,27 @@ BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:🎟️ Liverpool v Tottenham Hotspur: Additional Members Sale 
  #2
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:liverpool-v-tottenham-hotspur-english-premier-league-20261219--addition
+ al-members-sale@lfc-ticket-tracker
+DTSTAMP:20261219T102724Z
+LAST-MODIFIED:20261219T102724Z
+SEQUENCE:507507
+DTSTART:20261219T103000Z
+DTEND:20261219T110000Z
+SUMMARY:🎟️ Liverpool v Tottenham Hotspur: Additional Members Sale
+DESCRIPTION:Additional Members Sale for Liverpool v Tottenham Hotspur (kick
+ -off 17:30 / SAT 19 DEC).\nStart time as listed on the LFC match page. Clo
+ sing time and eligibility are on the page:\nhttps://www.liverpoolfc.com/ti
+ ckets/match/liverpool-v-tottenham-hotspur-english-premier-league-20261219
+URL:https://www.liverpoolfc.com/tickets/match/liverpool-v-tottenham-hotspur
+ -english-premier-league-20261219
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🎟️ Liverpool v Tottenham Hotspur: Additional Members Sale
 TRIGGER:-PT15M
 END:VALARM
 END:VEVENT
