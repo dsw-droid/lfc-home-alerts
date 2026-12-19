@@ -2532,30 +2532,6 @@ TRIGGER:-PT15M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
-UID:liverpool-v-tottenham-hotspur-english-premier-league-20261219--all-red-
- members-who-require-a-wheelchair-bay@lfc-ticket-tracker
-DTSTAMP:20261215T121809Z
-LAST-MODIFIED:20261215T121809Z
-SEQUENCE:501858
-DTSTART:20261217T081500Z
-DTEND:20261217T084500Z
-SUMMARY:🎟️ Liverpool v Tottenham Hotspur: All Red Members who require 
- a Wheelchair Bay
-DESCRIPTION:All Red Members who require a Wheelchair Bay for Liverpool v To
- ttenham Hotspur (kick-off 17:30 / SAT 19 DEC).\nStart time as listed on th
- e LFC match page. Closing time and eligibility are on the page:\nhttps://w
- ww.liverpoolfc.com/tickets/match/liverpool-v-tottenham-hotspur-english-pre
- mier-league-20261219
-URL:https://www.liverpoolfc.com/tickets/match/liverpool-v-tottenham-hotspur
- -english-premier-league-20261219
-BEGIN:VALARM
-ACTION:DISPLAY
-DESCRIPTION:🎟️ Liverpool v Tottenham Hotspur: All Red Members who requ
- ire a Wheelchair Bay
-TRIGGER:-PT15M
-END:VALARM
-END:VEVENT
-BEGIN:VEVENT
 UID:liverpool-v-tottenham-hotspur-english-premier-league-20261219--addition
  al-members-sale-3@lfc-ticket-tracker
 DTSTAMP:20261217T112635Z
@@ -2627,11 +2603,11 @@ END:VEVENT
 BEGIN:VEVENT
 UID:liverpool-v-tottenham-hotspur-english-premier-league-20261219--addition
  al-members-sale@lfc-ticket-tracker
-DTSTAMP:20261219T102724Z
-LAST-MODIFIED:20261219T102724Z
-SEQUENCE:507507
-DTSTART:20261219T103000Z
-DTEND:20261219T110000Z
+DTSTAMP:20261219T122804Z
+LAST-MODIFIED:20261219T122804Z
+SEQUENCE:507628
+DTSTART:20261219T123000Z
+DTEND:20261219T130000Z
 SUMMARY:🎟️ Liverpool v Tottenham Hotspur: Additional Members Sale
 DESCRIPTION:Additional Members Sale for Liverpool v Tottenham Hotspur (kick
  -off 17:30 / SAT 19 DEC).\nStart time as listed on the LFC match page. Clo
@@ -2642,6 +2618,30 @@ URL:https://www.liverpoolfc.com/tickets/match/liverpool-v-tottenham-hotspur
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:🎟️ Liverpool v Tottenham Hotspur: Additional Members Sale
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:liverpool-v-tottenham-hotspur-english-premier-league-20261219--all-red-
+ members-who-require-a-wheelchair-bay@lfc-ticket-tracker
+DTSTAMP:20261219T122804Z
+LAST-MODIFIED:20261219T122804Z
+SEQUENCE:507628
+DTSTART:20261219T123000Z
+DTEND:20261219T130000Z
+SUMMARY:🎟️ Liverpool v Tottenham Hotspur: All Red Members who require 
+ a Wheelchair Bay
+DESCRIPTION:All Red Members who require a Wheelchair Bay for Liverpool v To
+ ttenham Hotspur (kick-off 17:30 / SAT 19 DEC).\nStart time as listed on th
+ e LFC match page. Closing time and eligibility are on the page:\nhttps://w
+ ww.liverpoolfc.com/tickets/match/liverpool-v-tottenham-hotspur-english-pre
+ mier-league-20261219
+URL:https://www.liverpoolfc.com/tickets/match/liverpool-v-tottenham-hotspur
+ -english-premier-league-20261219
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🎟️ Liverpool v Tottenham Hotspur: All Red Members who requ
+ ire a Wheelchair Bay
 TRIGGER:-PT15M
 END:VALARM
 END:VEVENT
