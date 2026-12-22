@@ -416,6 +416,53 @@ TRIGGER:-PT15M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:liverpool-v-hull-city-english-premier-league-20270221--all-red-members-
+ ticket-sale-registration-2@lfc-ticket-tracker
+DTSTAMP:20261222T174909Z
+LAST-MODIFIED:20261222T174909Z
+SEQUENCE:512269
+DTSTART:20261026T140000Z
+DTEND:20261026T143000Z
+SUMMARY:🎟️ Liverpool v Hull City: All Red Members Ticket Sale Registra
+ tion #2
+DESCRIPTION:All Red Members Ticket Sale Registration #2 for Liverpool v Hul
+ l City (kick-off 14:00 / SUN 21 FEB).\nStart time as listed on the LFC mat
+ ch page. Closing time and eligibility are on the page:\nhttps://www.liverp
+ oolfc.com/tickets/match/liverpool-v-hull-city-english-premier-league-20270
+ 221
+URL:https://www.liverpoolfc.com/tickets/match/liverpool-v-hull-city-english
+ -premier-league-20270221
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🎟️ Liverpool v Hull City: All Red Members Ticket Sale Regi
+ stration #2
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:liverpool-v-hull-city-english-premier-league-20270221--all-red-members-
+ ticket-sale-registration@lfc-ticket-tracker
+DTSTAMP:20261222T174909Z
+LAST-MODIFIED:20261222T174909Z
+SEQUENCE:512269
+DTSTART:20261026T140000Z
+DTEND:20261026T143000Z
+SUMMARY:🎟️ Liverpool v Hull City: All Red Members Ticket Sale Registra
+ tion
+DESCRIPTION:All Red Members Ticket Sale Registration for Liverpool v Hull C
+ ity (kick-off 14:00 / SUN 21 FEB).\nStart time as listed on the LFC match 
+ page. Closing time and eligibility are on the page:\nhttps://www.liverpool
+ fc.com/tickets/match/liverpool-v-hull-city-english-premier-league-20270221
+URL:https://www.liverpoolfc.com/tickets/match/liverpool-v-hull-city-english
+ -premier-league-20270221
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🎟️ Liverpool v Hull City: All Red Members Ticket Sale Regi
+ stration
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:liverpool-v-ipswich-2026-27--all-red-members-ticket-sale-registration-2
  @lfc-ticket-tracker
 DTSTAMP:20260101T000000Z
@@ -876,6 +923,30 @@ TRIGGER:-PT15M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:liverpool-v-hull-city-english-premier-league-20270221--all-red-members-
+ who-require-a-wheelchair-bay-or-ambulant-seating-only@lfc-ticket-tracker
+DTSTAMP:20261222T174909Z
+LAST-MODIFIED:20261222T174909Z
+SEQUENCE:512269
+DTSTART:20261109T081500Z
+DTEND:20261109T084500Z
+SUMMARY:🎟️ Liverpool v Hull City: All Red Members who require a wheelc
+ hair bay or ambulant seating ONLY
+DESCRIPTION:All Red Members who require a wheelchair bay or ambulant seatin
+ g ONLY for Liverpool v Hull City (kick-off 14:00 / SUN 21 FEB).\nStart tim
+ e as listed on the LFC match page. Closing time and eligibility are on the
+  page:\nhttps://www.liverpoolfc.com/tickets/match/liverpool-v-hull-city-en
+ glish-premier-league-20270221
+URL:https://www.liverpoolfc.com/tickets/match/liverpool-v-hull-city-english
+ -premier-league-20270221
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🎟️ Liverpool v Hull City: All Red Members who require a wh
+ eelchair bay or ambulant seating ONLY
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:liverpool-v-ipswich-2026-27--all-red-members-who-require-a-wheelchair-b
  ay-or-ambulant-seating-only@lfc-ticket-tracker
 DTSTAMP:20260101T000000Z
@@ -1135,6 +1206,30 @@ TRIGGER:-PT15M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:liverpool-v-hull-city-english-premier-league-20270221--all-red-members-
+ who-require-a-wheelchair-bay-or-ambulant-seating-only-2@lfc-ticket-tracker
+DTSTAMP:20261222T174909Z
+LAST-MODIFIED:20261222T174909Z
+SEQUENCE:512269
+DTSTART:20261109T130000Z
+DTEND:20261109T133000Z
+SUMMARY:🎟️ Liverpool v Hull City: All Red Members who require a wheelc
+ hair bay or ambulant seating ONLY #2
+DESCRIPTION:All Red Members who require a wheelchair bay or ambulant seatin
+ g ONLY #2 for Liverpool v Hull City (kick-off 14:00 / SUN 21 FEB).\nStart 
+ time as listed on the LFC match page. Closing time and eligibility are on 
+ the page:\nhttps://www.liverpoolfc.com/tickets/match/liverpool-v-hull-city
+ -english-premier-league-20270221
+URL:https://www.liverpoolfc.com/tickets/match/liverpool-v-hull-city-english
+ -premier-league-20270221
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🎟️ Liverpool v Hull City: All Red Members who require a wh
+ eelchair bay or ambulant seating ONLY #2
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:liverpool-v-ipswich-2026-27--all-red-members-who-require-a-wheelchair-b
  ay-or-ambulant-seating-only-2@lfc-ticket-tracker
 DTSTAMP:20260101T000000Z
@@ -1353,6 +1448,27 @@ DESCRIPTION:All Red Members for Liverpool v Hull City (kick-off 15:00 / SAT
  igibility are on the page:\nhttps://www.liverpoolfc.com/tickets/match/live
  rpool-v-hull-city-2026-27
 URL:https://www.liverpoolfc.com/tickets/match/liverpool-v-hull-city-2026-27
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🎟️ Liverpool v Hull City: All Red Members
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:liverpool-v-hull-city-english-premier-league-20270221--all-red-members@
+ lfc-ticket-tracker
+DTSTAMP:20261222T174909Z
+LAST-MODIFIED:20261222T174909Z
+SEQUENCE:512269
+DTSTART:20261110T081500Z
+DTEND:20261110T084500Z
+SUMMARY:🎟️ Liverpool v Hull City: All Red Members
+DESCRIPTION:All Red Members for Liverpool v Hull City (kick-off 14:00 / SUN
+  21 FEB).\nStart time as listed on the LFC match page. Closing time and el
+ igibility are on the page:\nhttps://www.liverpoolfc.com/tickets/match/live
+ rpool-v-hull-city-english-premier-league-20270221
+URL:https://www.liverpoolfc.com/tickets/match/liverpool-v-hull-city-english
+ -premier-league-20270221
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:🎟️ Liverpool v Hull City: All Red Members
@@ -2646,6 +2762,30 @@ TRIGGER:-PT15M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:liverpool-v-crystal-palace-english-league-cup-20270113--all-season-tick
+ et-holders-and-all-red-members@lfc-ticket-tracker
+DTSTAMP:20261222T174909Z
+LAST-MODIFIED:20261222T174909Z
+SEQUENCE:512269
+DTSTART:20261223T100000Z
+DTEND:20261223T103000Z
+SUMMARY:🎟️ Liverpool v Crystal Palace: All Season Ticket Holders and A
+ ll Red Members
+DESCRIPTION:All Season Ticket Holders and All Red Members for Liverpool v C
+ rystal Palace (kick-off 20:00 / WED 13 JAN).\nStart time as listed on the 
+ LFC match page. Closing time and eligibility are on the page:\nhttps://www
+ .liverpoolfc.com/tickets/match/liverpool-v-crystal-palace-english-league-c
+ up-20270113
+URL:https://www.liverpoolfc.com/tickets/match/liverpool-v-crystal-palace-en
+ glish-league-cup-20270113
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🎟️ Liverpool v Crystal Palace: All Season Ticket Holders a
+ nd All Red Members
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:liverpool-v-coventry-english-premier-league-20270201--additional-member
  s-sale@lfc-ticket-tracker
 DTSTAMP:20260101T000000Z
@@ -2663,6 +2803,168 @@ URL:https://www.liverpoolfc.com/tickets/match/liverpool-v-coventry-english-
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:🎟️ Liverpool v Coventry City: Additional Members Sale
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:liverpool-v-crystal-palace-english-league-cup-20270113--local-general-s
+ ale@lfc-ticket-tracker
+DTSTAMP:20261222T174909Z
+LAST-MODIFIED:20261222T174909Z
+SEQUENCE:512269
+DTSTART:20261230T100000Z
+DTEND:20261230T103000Z
+SUMMARY:🎟️ Liverpool v Crystal Palace: Local General Sale
+DESCRIPTION:Local General Sale for Liverpool v Crystal Palace (kick-off 20:
+ 00 / WED 13 JAN).\nStart time as listed on the LFC match page. Closing tim
+ e and eligibility are on the page:\nhttps://www.liverpoolfc.com/tickets/ma
+ tch/liverpool-v-crystal-palace-english-league-cup-20270113
+URL:https://www.liverpoolfc.com/tickets/match/liverpool-v-crystal-palace-en
+ glish-league-cup-20270113
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🎟️ Liverpool v Crystal Palace: Local General Sale
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:liverpool-v-crystal-palace-english-league-cup-20270113--priority-right-
+ holders@lfc-ticket-tracker
+DTSTAMP:20261222T174909Z
+LAST-MODIFIED:20261222T174909Z
+SEQUENCE:512269
+DTSTART:20270105T130000Z
+DTEND:20270105T133000Z
+SUMMARY:🎟️ Liverpool v Crystal Palace: Priority Right Holders
+DESCRIPTION:Priority Right Holders for Liverpool v Crystal Palace (kick-off
+  20:00 / WED 13 JAN).\nStart time as listed on the LFC match page. Closing
+  time and eligibility are on the page:\nhttps://www.liverpoolfc.com/ticket
+ s/match/liverpool-v-crystal-palace-english-league-cup-20270113
+URL:https://www.liverpoolfc.com/tickets/match/liverpool-v-crystal-palace-en
+ glish-league-cup-20270113
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🎟️ Liverpool v Crystal Palace: Priority Right Holders
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:liverpool-v-crystal-palace-english-league-cup-20270113--season-ticket-h
+ olders-and-all-red-members-2@lfc-ticket-tracker
+DTSTAMP:20261222T174909Z
+LAST-MODIFIED:20261222T174909Z
+SEQUENCE:512269
+DTSTART:20270105T150000Z
+DTEND:20270105T153000Z
+SUMMARY:🎟️ Liverpool v Crystal Palace: Season Ticket Holders and All R
+ ed Members #2
+DESCRIPTION:Season Ticket Holders and All Red Members #2 for Liverpool v Cr
+ ystal Palace (kick-off 20:00 / WED 13 JAN).\nStart time as listed on the L
+ FC match page. Closing time and eligibility are on the page:\nhttps://www.
+ liverpoolfc.com/tickets/match/liverpool-v-crystal-palace-english-league-cu
+ p-20270113
+URL:https://www.liverpoolfc.com/tickets/match/liverpool-v-crystal-palace-en
+ glish-league-cup-20270113
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🎟️ Liverpool v Crystal Palace: Season Ticket Holders and A
+ ll Red Members #2
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:liverpool-v-crystal-palace-english-league-cup-20270113--season-ticket-h
+ olders-and-all-red-members@lfc-ticket-tracker
+DTSTAMP:20261222T174909Z
+LAST-MODIFIED:20261222T174909Z
+SEQUENCE:512269
+DTSTART:20270105T150000Z
+DTEND:20270105T153000Z
+SUMMARY:🎟️ Liverpool v Crystal Palace: Season Ticket Holders and All R
+ ed Members
+DESCRIPTION:Season Ticket Holders and All Red Members for Liverpool v Cryst
+ al Palace (kick-off 20:00 / WED 13 JAN).\nStart time as listed on the LFC 
+ match page. Closing time and eligibility are on the page:\nhttps://www.liv
+ erpoolfc.com/tickets/match/liverpool-v-crystal-palace-english-league-cup-2
+ 0270113
+URL:https://www.liverpoolfc.com/tickets/match/liverpool-v-crystal-palace-en
+ glish-league-cup-20270113
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🎟️ Liverpool v Crystal Palace: Season Ticket Holders and A
+ ll Red Members
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:liverpool-v-crystal-palace-english-league-cup-20270113--all-season-tick
+ et-holders-and-all-red-members-2@lfc-ticket-tracker
+DTSTAMP:20261222T174909Z
+LAST-MODIFIED:20261222T174909Z
+SEQUENCE:512269
+DTSTART:20270106T081500Z
+DTEND:20270106T084500Z
+SUMMARY:🎟️ Liverpool v Crystal Palace: All Season Ticket Holders and A
+ ll Red Members #2
+DESCRIPTION:All Season Ticket Holders and All Red Members #2 for Liverpool 
+ v Crystal Palace (kick-off 20:00 / WED 13 JAN).\nStart time as listed on t
+ he LFC match page. Closing time and eligibility are on the page:\nhttps://
+ www.liverpoolfc.com/tickets/match/liverpool-v-crystal-palace-english-leagu
+ e-cup-20270113
+URL:https://www.liverpoolfc.com/tickets/match/liverpool-v-crystal-palace-en
+ glish-league-cup-20270113
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🎟️ Liverpool v Crystal Palace: All Season Ticket Holders a
+ nd All Red Members #2
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:liverpool-v-crystal-palace-english-league-cup-20270113--season-ticket-h
+ olders-and-all-red-members-3@lfc-ticket-tracker
+DTSTAMP:20261222T174909Z
+LAST-MODIFIED:20261222T174909Z
+SEQUENCE:512269
+DTSTART:20270106T081500Z
+DTEND:20270106T084500Z
+SUMMARY:🎟️ Liverpool v Crystal Palace: Season Ticket Holders and All R
+ ed Members #3
+DESCRIPTION:Season Ticket Holders and All Red Members #3 for Liverpool v Cr
+ ystal Palace (kick-off 20:00 / WED 13 JAN).\nStart time as listed on the L
+ FC match page. Closing time and eligibility are on the page:\nhttps://www.
+ liverpoolfc.com/tickets/match/liverpool-v-crystal-palace-english-league-cu
+ p-20270113
+URL:https://www.liverpoolfc.com/tickets/match/liverpool-v-crystal-palace-en
+ glish-league-cup-20270113
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🎟️ Liverpool v Crystal Palace: Season Ticket Holders and A
+ ll Red Members #3
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:liverpool-v-crystal-palace-english-league-cup-20270113--season-ticket-h
+ olders-all-red-members-who-have-registered@lfc-ticket-tracker
+DTSTAMP:20261222T174909Z
+LAST-MODIFIED:20261222T174909Z
+SEQUENCE:512269
+DTSTART:20270107T110000Z
+DTEND:20270107T113000Z
+SUMMARY:🎟️ Liverpool v Crystal Palace: Season Ticket Holders & All Red
+  Members who have registered
+DESCRIPTION:Season Ticket Holders & All Red Members who have registered for
+  Liverpool v Crystal Palace (kick-off 20:00 / WED 13 JAN).\nStart time as 
+ listed on the LFC match page. Closing time and eligibility are on the page
+ :\nhttps://www.liverpoolfc.com/tickets/match/liverpool-v-crystal-palace-en
+ glish-league-cup-20270113
+URL:https://www.liverpoolfc.com/tickets/match/liverpool-v-crystal-palace-en
+ glish-league-cup-20270113
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🎟️ Liverpool v Crystal Palace: Season Ticket Holders & All
+  Red Members who have registered
 TRIGGER:-PT15M
 END:VALARM
 END:VEVENT

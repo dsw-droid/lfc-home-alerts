@@ -1,6 +1,16 @@
 {
   "alerts": [
     {
+      "msg": "• All Red Members: Tue 10 Nov 2026, 08:15am\n• All Red Members who require a wheelchair bay or ambulant seating ONLY: Mon 9 Nov 2026, 08:15am\n• All Red Members who require a wheelchair bay or ambulant seating ONLY #2: Mon 9 Nov 2026, 13:00pm\n• All Red Members Ticket Sale Registration: Mon 26 Oct 2026, 14:00pm\n• All Red Members Ticket Sale Registration #2: Mon 26 Oct 2026, 14:00pm",
+      "t": "2026-12-22T17:50:04Z",
+      "title": "Liverpool v Hull City – ticket info (Sun 21 Feb)"
+    },
+    {
+      "msg": "• All Season Ticket Holders and All Red Members: Wed 23 Dec 2026, 10:00am\n• Priority Right Holders: Tue 5 Jan 2027, 13:00pm\n• Season Ticket Holders and All Red Members: Tue 5 Jan 2027, 15:00pm\n• Season Ticket Holders and All Red Members #2: Tue 5 Jan 2027, 15:00pm\n• Season Ticket Holders and All Red Members #3: Wed 6 Jan 2027, 08:15am\n• All Season Ticket Holders and All Red Members #2: Wed 6 Jan 2027, 08:15am\n• Season Ticket Holders & All Red Members who have registered: Thu 7 Jan 2027, 11:00am\n• Local General Sale: Wed 30 Dec 2026, 10:00am",
+      "t": "2026-12-22T17:50:04Z",
+      "title": "Liverpool v Crystal Palace – ticket info (Wed 13 Jan)"
+    },
+    {
       "msg": "• Additional Members Sale: Sat 19 Dec 2026, 10:30am → Sat 19 Dec 2026, 12:30pm (CHANGED)\n• All Red Members who require a Wheelchair Bay: Thu 17 Dec 2026, 08:15am → Sat 19 Dec 2026, 12:30pm (CHANGED)",
       "t": "2026-12-19T12:29:08Z",
       "title": "Liverpool v Tottenham Hotspur – ticket info (Sat 19 Dec)"
@@ -33,8 +43,8 @@
   ],
   "consecutive_failures": 0,
   "initialised": true,
-  "last_ok": "20261222T103741Z",
-  "last_total_entries": 49,
+  "last_ok": "20261222T174909Z",
+  "last_total_entries": 57,
   "matches": {
     "2026-27-carabao-cup-semi-final-first-leg": {
       "entries": {},
@@ -61,7 +71,7 @@
     "liverpool-champions-league-rc-lens-202627": {
       "entries": {},
       "kickoff": "20:00 / WED 27 JAN",
-      "last_seen": "20261222T103741Z",
+      "last_seen": "20261222T174909Z",
       "name": "Liverpool v RC Lens",
       "url": "https://www.liverpoolfc.com/tickets/match/liverpool-champions-league-rc-lens-202627"
     },
@@ -73,7 +83,7 @@
         "All Red Members who require a wheelchair bay or ambulant seating ONLY": "Mon 9 Nov 2026, 13:00pm"
       },
       "kickoff": "20:00 / WED 3 MAR",
-      "last_seen": "20261222T103741Z",
+      "last_seen": "20261222T174909Z",
       "name": "Liverpool v Aston Villa",
       "url": "https://www.liverpoolfc.com/tickets/match/liverpool-v-aston-villa-2026-27"
     },
@@ -86,7 +96,7 @@
         "All Red Members who require a wheelchair bay or ambulant seating ONLY #2": "Mon 9 Nov 2026, 13:00pm"
       },
       "kickoff": "16:00 / SUN 30 MAY",
-      "last_seen": "20261222T103741Z",
+      "last_seen": "20261222T174909Z",
       "name": "Liverpool v Bournemouth",
       "url": "https://www.liverpoolfc.com/tickets/match/liverpool-v-bournemouth-2026-27"
     },
@@ -116,7 +126,7 @@
         "All Red Members who require a wheelchair bay or ambulant seating ONLY #2": "Mon 9 Nov 2026, 13:00pm"
       },
       "kickoff": "15:00 / SAT 15 MAY",
-      "last_seen": "20261222T103741Z",
+      "last_seen": "20261222T174909Z",
       "name": "Liverpool v Brentford",
       "url": "https://www.liverpoolfc.com/tickets/match/liverpool-v-brentford-2026-27"
     },
@@ -129,7 +139,7 @@
         "All Red Members who require a wheelchair bay or ambulant seating ONLY #2": "Mon 9 Nov 2026, 13:00pm"
       },
       "kickoff": "15:00 / SAT 1 MAY",
-      "last_seen": "20261222T103741Z",
+      "last_seen": "20261222T174909Z",
       "name": "Liverpool v Chelsea",
       "url": "https://www.liverpoolfc.com/tickets/match/liverpool-v-chelsea-2026-27"
     },
@@ -147,7 +157,7 @@
         "Young Adult Area Ballot": "Wed 16 Dec 2026, 10:00am"
       },
       "kickoff": "15:00 / SAT 2 JAN",
-      "last_seen": "20261222T103741Z",
+      "last_seen": "20261222T174909Z",
       "name": "Liverpool v Coventry City",
       "url": "https://www.liverpoolfc.com/tickets/match/liverpool-v-coventry-english-premier-league-20270201"
     },
@@ -160,9 +170,35 @@
         "All Red Members who require a wheelchair bay or ambulant seating ONLY #2": "Mon 9 Nov 2026, 13:00pm"
       },
       "kickoff": "15:00 / SAT 16 JAN",
-      "last_seen": "20261222T103741Z",
+      "last_seen": "20261222T174909Z",
       "name": "Liverpool v Crystal Palace",
       "url": "https://www.liverpoolfc.com/tickets/match/liverpool-v-crystal-palace-2026-27"
+    },
+    "liverpool-v-crystal-palace-english-league-cup-20270113": {
+      "entries": {
+        "All Season Ticket Holders and All Red Members": "Wed 23 Dec 2026, 10:00am",
+        "All Season Ticket Holders and All Red Members #2": "Wed 6 Jan 2027, 08:15am",
+        "Local General Sale": "Wed 30 Dec 2026, 10:00am",
+        "Priority Right Holders": "Tue 5 Jan 2027, 13:00pm",
+        "Season Ticket Holders & All Red Members who have registered": "Thu 7 Jan 2027, 11:00am",
+        "Season Ticket Holders and All Red Members": "Tue 5 Jan 2027, 15:00pm",
+        "Season Ticket Holders and All Red Members #2": "Tue 5 Jan 2027, 15:00pm",
+        "Season Ticket Holders and All Red Members #3": "Wed 6 Jan 2027, 08:15am"
+      },
+      "kickoff": "20:00 / WED 13 JAN",
+      "last_seen": "20261222T174909Z",
+      "name": "Liverpool v Crystal Palace",
+      "updated": {
+        "All Season Ticket Holders and All Red Members": "20261222T174909Z",
+        "All Season Ticket Holders and All Red Members #2": "20261222T174909Z",
+        "Local General Sale": "20261222T174909Z",
+        "Priority Right Holders": "20261222T174909Z",
+        "Season Ticket Holders & All Red Members who have registered": "20261222T174909Z",
+        "Season Ticket Holders and All Red Members": "20261222T174909Z",
+        "Season Ticket Holders and All Red Members #2": "20261222T174909Z",
+        "Season Ticket Holders and All Red Members #3": "20261222T174909Z"
+      },
+      "url": "https://www.liverpoolfc.com/tickets/match/liverpool-v-crystal-palace-english-league-cup-20270113"
     },
     "liverpool-v-everton-2026-27": {
       "entries": {
@@ -185,7 +221,7 @@
         "All Red Members who require a wheelchair bay or ambulant seating ONLY #2": "Mon 9 Nov 2026, 13:00pm"
       },
       "kickoff": "12:30 / SAT 30 JAN",
-      "last_seen": "20261222T103741Z",
+      "last_seen": "20261222T174909Z",
       "name": "Liverpool v Everton",
       "url": "https://www.liverpoolfc.com/tickets/match/liverpool-v-everton-english-premier-league-20270130"
     },
@@ -211,6 +247,26 @@
       "name": "Liverpool v Hull City",
       "url": "https://www.liverpoolfc.com/tickets/match/liverpool-v-hull-city-2026-27"
     },
+    "liverpool-v-hull-city-english-premier-league-20270221": {
+      "entries": {
+        "All Red Members": "Tue 10 Nov 2026, 08:15am",
+        "All Red Members Ticket Sale Registration": "Mon 26 Oct 2026, 14:00pm",
+        "All Red Members Ticket Sale Registration #2": "Mon 26 Oct 2026, 14:00pm",
+        "All Red Members who require a wheelchair bay or ambulant seating ONLY": "Mon 9 Nov 2026, 08:15am",
+        "All Red Members who require a wheelchair bay or ambulant seating ONLY #2": "Mon 9 Nov 2026, 13:00pm"
+      },
+      "kickoff": "14:00 / SUN 21 FEB",
+      "last_seen": "20261222T174909Z",
+      "name": "Liverpool v Hull City",
+      "updated": {
+        "All Red Members": "20261222T174909Z",
+        "All Red Members Ticket Sale Registration": "20261222T174909Z",
+        "All Red Members Ticket Sale Registration #2": "20261222T174909Z",
+        "All Red Members who require a wheelchair bay or ambulant seating ONLY": "20261222T174909Z",
+        "All Red Members who require a wheelchair bay or ambulant seating ONLY #2": "20261222T174909Z"
+      },
+      "url": "https://www.liverpoolfc.com/tickets/match/liverpool-v-hull-city-english-premier-league-20270221"
+    },
     "liverpool-v-ipswich-2026-27": {
       "entries": {
         "All Red Members": "Tue 10 Nov 2026, 08:15am",
@@ -220,7 +276,7 @@
         "All Red Members who require a wheelchair bay or ambulant seating ONLY #2": "Mon 9 Nov 2026, 13:00pm"
       },
       "kickoff": "15:00 / SAT 13 MAR",
-      "last_seen": "20261222T103741Z",
+      "last_seen": "20261222T174909Z",
       "name": "Liverpool v Ipswich Town",
       "url": "https://www.liverpoolfc.com/tickets/match/liverpool-v-ipswich-2026-27"
     },
@@ -278,7 +334,7 @@
         "All Red Members who require a wheelchair bay or ambulant seating ONLY #2": "Mon 9 Nov 2026, 13:00pm"
       },
       "kickoff": "15:00 / SAT 10 APR",
-      "last_seen": "20261222T103741Z",
+      "last_seen": "20261222T174909Z",
       "name": "Liverpool v Newcastle United",
       "url": "https://www.liverpoolfc.com/tickets/match/liverpool-v-newcastle-united-2026-27"
     },
