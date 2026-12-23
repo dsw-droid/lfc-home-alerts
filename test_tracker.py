@@ -104,6 +104,20 @@ def test_alert_text():
     assert "• Local General Ballot: Tue 17 Nov 2026, 10:00am" in msg and "(CHANGED)" in msg
 
 
+def test_audiences_and_hiding():
+    assert t.audiences("All Red Members who require a wheelchair bay ONLY") == {"access"}
+    assert t.audiences("Season Ticket Holders and All Red Members Who Require A Wheelchair Bay") == {"access"}
+    assert t.audiences("Season Ticket Holders and All Red Members") == {"sth", "red"}
+    assert t.audiences("Local Members Ballot") == {"local"}
+    assert t.audiences("Young Adult Area Ballot") == {"young"}
+    assert t.audiences("Additional Members Sale Registration") == {"additional"}
+    assert t.audiences("Something new") == set()
+    assert not t.is_relevant("All Red Members who require a Wheelchair Bay", {"access"})
+    assert t.is_relevant("Season Ticket Holders and All Red Members", {"sth"})      # still open to Red members
+    assert not t.is_relevant("Season Ticket Holders and All Red Members", {"sth", "red"})
+    assert t.is_relevant("Something new", {"access", "sth", "red"})                 # unknown sales always show
+
+
 if __name__ == "__main__":
     fns = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
     for fn in fns:

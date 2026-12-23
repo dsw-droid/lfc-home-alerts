@@ -1,0 +1,14 @@
+{
+  "hide": [
+    "access"
+  ],
+  "options": {
+    "access": "wheelchair / ambulant access",
+    "priority": "Priority Right Holders",
+    "young": "Young Adult Area",
+    "local": "local ballot",
+    "additional": "Additional Members",
+    "sth": "season ticket holder",
+    "red": "All Red Members"
+  }
+}

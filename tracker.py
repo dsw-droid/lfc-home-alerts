@@ -51,6 +51,7 @@ MAX_FAILURES_BEFORE_ALERT = 4  # consecutive broken runs before you get a "track
 
 STATE_FILE = Path(os.environ.get("STATE_FILE", "state.json"))
 CALENDAR_FILE = Path(os.environ.get("CALENDAR_FILE", "calendar.ics"))
+PROFILE_FILE = Path(os.environ.get("PROFILE_FILE", "profile.json"))
 SITE_DIR = Path(os.environ.get("SITE_DIR", "_site"))
 _REPO = os.environ.get("GITHUB_REPOSITORY", "")
 SITE_URL = os.environ.get("SITE_URL") or (
@@ -125,6 +126,58 @@ def diff_entries(old: dict[str, str], new: dict[str, dict]) -> list[tuple[str, s
         elif prev != e["date"]:
             out.append(("changed", title, e["date"], prev))
     return out
+
+
+# --------------------------------------------------------------------------- #
+# Who each sale is for. profile.json lists the groups to hide; hidden sales are
+# dropped from alerts, the calendar feed and the app (they stay in state.json).
+# --------------------------------------------------------------------------- #
+
+AUDIENCES = {
+    "access": "wheelchair / ambulant access",
+    "priority": "Priority Right Holders",
+    "young": "Young Adult Area",
+    "local": "local ballot",
+    "additional": "Additional Members",
+    "sth": "season ticket holder",
+    "red": "All Red Members",
+}
+
+
+def audiences(title: str) -> set[str]:
+    """Which groups a sale is for. Empty set = not recognised, so it is always shown."""
+    t = title.lower()
+    if re.search(r"wheelchair|ambulant", t):
+        return {"access"}
+    if "priority right" in t:
+        return {"priority"}
+    if "young adult" in t:
+        return {"young"}
+    if "ballot" in t:
+        return {"local"}
+    if "additional members" in t:
+        return {"additional"}
+    tags = set()
+    if "season ticket holder" in t:
+        tags.add("sth")
+    if "red members" in t:
+        tags.add("red")
+    return tags
+
+
+def is_relevant(title: str, hidden: set[str]) -> bool:
+    tags = audiences(title)
+    return not tags or bool(tags - hidden)
+
+
+def load_hidden() -> set[str]:
+    try:
+        hide = set(json.loads(PROFILE_FILE.read_text()).get("hide", []))
+    except (OSError, ValueError, AttributeError):
+        return set()
+    for k in sorted(hide - set(AUDIENCES)):
+        print(f"profile.json: unknown group {k!r} (ignored)", file=sys.stderr)
+    return hide & set(AUDIENCES)
 
 
 def is_mens_home(href: str, card_text: str) -> bool:
@@ -367,10 +420,13 @@ def _fmt(dt: datetime) -> str:
     return dt.strftime("%Y%m%dT%H%M%SZ")
 
 
-def build_ics(matches: dict) -> str:
+def build_ics(matches: dict, hidden: set[str] | None = None) -> str:
+    hidden = load_hidden() if hidden is None else hidden
     events = []
     for slug, rec in matches.items():
         for title, date in rec.get("entries", {}).items():
+            if not is_relevant(title, hidden):
+                continue
             start = parse_dt(date)
             if start is None:
                 print(f"  ! calendar: could not read date {date!r} for {slug}/{title}", file=sys.stderr)
@@ -413,6 +469,7 @@ def write_calendar(state: dict) -> int:
 
 def build_site_data(state: dict, now: datetime | None = None) -> dict:
     now = now or datetime.now(timezone.utc)
+    hidden = load_hidden()
     cutoff = _fmt(now - timedelta(days=3))
     matches = []
     for slug, rec in sorted(state.get("matches", {}).items()):
@@ -423,6 +480,8 @@ def build_site_data(state: dict, now: datetime | None = None) -> dict:
             continue
         entries = []
         for title, date in rec.get("entries", {}).items():
+            if not is_relevant(title, hidden):
+                continue
             dt = parse_dt(date)
             entries.append({"title": title, "date": date, "iso": dt.strftime("%Y-%m-%dT%H:%M:%SZ") if dt else None})
         matches.append({"name": rec.get("name") or pretty_slug(slug), "kickoff": rec.get("kickoff", ""),
@@ -430,7 +489,8 @@ def build_site_data(state: dict, now: datetime | None = None) -> dict:
                         "kick": kick.strftime("%Y-%m-%dT%H:%M:%SZ") if kick else None})
     checked = state.get("last_ok")
     return {"checked": datetime.strptime(checked, "%Y%m%dT%H%M%SZ").strftime("%Y-%m-%dT%H:%M:%SZ") if checked else None,
-            "alerts": state.get("alerts", [])[:30], "matches": matches}
+            "alerts": state.get("alerts", [])[:30], "matches": matches,
+            "hidden": [AUDIENCES[k] for k in sorted(hidden)]}
 
 
 def write_site(state: dict) -> None:
@@ -479,6 +539,7 @@ def run(dry_run: bool) -> None:
     first_run = not state.get("initialised")
     matches = state.setdefault("matches", {})
     pending: list[tuple[str, str, list, str]] = []
+    hidden = load_hidden()
     total_entries = failed_pages = 0
     now_stamp = _fmt(datetime.now(timezone.utc))
 
@@ -509,9 +570,10 @@ def run(dry_run: bool) -> None:
 
             rec = matches.setdefault(slug, {"entries": {}})
             changes = diff_entries(rec["entries"], info["entries"])
-            print(f"  {info['name']}: {len(info['entries'])} entries, {len(changes)} new/changed")
-            if changes and not first_run:
-                pending.append((info["name"], info["kickoff"], changes, url))
+            shown = [c for c in changes if is_relevant(c[1], hidden)]
+            print(f"  {info['name']}: {len(info['entries'])} entries, {len(shown)} new/changed")
+            if shown and not first_run:
+                pending.append((info["name"], info["kickoff"], shown, url))
             for _kind, title, _new, _old in changes:
                 rec.setdefault("updated", {})[title] = now_stamp
 
