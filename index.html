@@ -31,6 +31,7 @@ details[open]>summary>.r::after{transform:translateY(-50%) rotate(-90deg)}.body{
 .fx{justify-content:flex-start}.fo{flex:1;font-weight:600}.x{padding:6px 10px;margin:0}
 .chk{width:36px;height:36px;padding:0;margin:0;border-radius:10px;background:#ececf1;color:#fff;font-size:20px}.chk.on{background:var(--grn)}
 select,input{font:inherit;color:var(--fg);background:#f4f4f6;border:1px solid #d5d5dd;border-radius:8px;padding:8px}
+#fb input{width:22px;height:22px;flex:none;margin:0}#flt summary{cursor:pointer;color:var(--mut);font-size:14px;padding:6px 0}
 #cr-tabs button{padding:10px 2px;font-size:14px}#cr-sum .tb{margin-bottom:14px}
 .view{display:none}.view.on{display:block}
 .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;margin:8px 0 12px}.cal>b{font-size:12px;color:var(--mut)}
@@ -42,7 +43,7 @@ select,input{font:inherit;color:var(--fg);background:#f4f4f6;border:1px solid #d
 <button class="burger" id="bg" aria-label="Menu" aria-expanded="false">☰</button>
 <nav id="menu"><a href="#dates">🏟️ Fixtures</a><a href="#credits">🎫 Credits</a><a href="#alerts">🔔 Alerts</a><a href="#calendar">🗓️ Calendar</a></nav></header>
 <main>
-<section class="view" id="v-dates"><div class="card"><div class="row h"><h2 style="margin:0">Dates released</h2><button class="alt" id="ea" style="margin:0;padding:6px 10px;font-size:14px">Expand all</button></div><div id="dl" class="mut">Loading…</div></div>
+<section class="view" id="v-dates"><div class="card"><div class="row h"><h2 style="margin:0">Dates released</h2><button class="alt" id="ea" style="margin:0;padding:6px 10px;font-size:14px">Expand all</button></div><details id="flt"><summary></summary><div id="fb"></div></details><div id="dl" class="mut">Loading…</div></div>
 <div class="card"><h2>Waiting for info</h2><div id="wl"></div></div></section>
 <section class="view" id="v-credits">
 <div class="card"><div class="tabs" id="cr-tabs"></div></div>
@@ -126,7 +127,9 @@ $('#v-credits').addEventListener('click',e=>{if(e.target.closest('select'))retur
  save();sync();renderCredits()});
 $('#v-credits').addEventListener('change',e=>{const t=e.target,f=t.dataset.a==='c'&&S(cs).fx.find(x=>x.id===t.dataset.i);if(f){f.comp=t.value;save();sync();renderCredits()}});
 /* ---- calendar ---- */
-const live=()=>data.matches.filter(m=>!(m.kick&&new Date(m.kick).getTime()+108e5<Date.now()));   // hide games already played
+let hide=null;try{const h=localStorage.getItem('hide');if(h)hide=new Set(JSON.parse(h))}catch(e){}
+const hid=()=>hide||new Set(data.defaultHide||[]),vis=e=>{const t=e.aud||[];return !t.length||t.some(k=>!hid().has(k))};
+const live=()=>data.matches.filter(m=>!(m.kick&&new Date(m.kick).getTime()+108e5<Date.now())).map(m=>({...m,entries:m.entries.filter(vis)}));   // hide games already played
 const dkey=d=>new Date(d).toLocaleDateString('en-CA',{timeZone:L});
 function monthCells(y,m){const lead=(new Date(Date.UTC(y,m,1)).getUTCDay()+6)%7,n=new Date(Date.UTC(y,m+1,0)).getUTCDate(),c=[];
  for(let i=0;i<lead;i++)c.push(null);for(let d=1;d<=n;d++)c.push(`${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`);return c}
@@ -148,18 +151,26 @@ $('#calbox').onclick=e=>{const b=e.target.closest('button');if(!b)return;let [y,
 async function load(){
  try{[data,cfg]=await Promise.all(['data.json','config.json'].map(f=>fetch(f,{cache:'no-store'}).then(r=>r.json())))}
  catch(e){$('#gen').textContent='Could not load data';return}
+ draw();
+}
+function draw(){
+ const aud=data.audiences||{},hh=hid(),n=Object.keys(aud).filter(k=>hh.has(k)).length;
+ $('#flt summary').textContent='Filter sales'+(n?` · ${n} hidden`:'');
+ $('#fb').innerHTML=Object.entries(aud).map(([k,l])=>`<label class="row"><span>${E(l)}</span><input type="checkbox" data-h="${k}" ${hh.has(k)?'':'checked'}></label>`).join('')+`<p class="mut">Tick the sales you want to see. This only changes what this app shows: alerts and the calendar feed follow profile.json.</p>`+(hide?'<button class="alt" id="fr">Reset to default</button>':'');
  $('#gen').textContent=data.checked?'Last checked LFC '+rel(data.checked):'Waiting for first check';
  $('#inbox').innerHTML=data.alerts.length?data.alerts.map(a=>`<div class="row"><span><b>${E(a.title)}</b><br><span class="mut">${E(a.msg).replace(/\n/g,'<br>')}</span></span><span class="mut r">${rel(a.t)}</span></div>`).join(''):'None yet';
  const now=Date.now(),soon=m=>{const u=m.entries.filter(e=>e.iso&&new Date(e.iso)>now).map(e=>+new Date(e.iso));return u.length?Math.min(...u):Infinity};
  const open=m=>m.entries.some(e=>e.iso&&new Date(e.iso)>now-864e5);
  const with_=live().filter(open).sort((a,b)=>soon(a)-soon(b));
  const nxt=m=>{const u=m.entries.filter(e=>e.iso&&new Date(e.iso)>now).sort((a,b)=>a.iso<b.iso?-1:1)[0];return u?`<span class="up">${fmt(u.iso)}</span><br><span class="mut">${rel(u.iso)}</span>`:'<span class="mut">Recently opened</span>'};
- $('#dl').innerHTML=(data.hidden&&data.hidden.length?`<p class="mut">Hiding sales for: ${E(data.hidden.join(', '))}</p>`:'')+(with_.length?with_.map(m=>`<details data-k="${E(m.url)}" ${opened.has(m.url)?'open':''}><summary><span><b>${E(m.name)}</b><br><span class="mut">${E(m.kickoff)} · ${m.entries.length} date${m.entries.length==1?'':'s'}</span></span><span class="r">${nxt(m)}</span></summary><div class="body"><div class="row h"><a href="${E(m.url)}">Open match page ↗</a></div>`+m.entries.map(e=>{const up=e.iso&&new Date(e.iso)>now;
+ $('#dl').innerHTML=(with_.length?with_.map(m=>`<details data-k="${E(m.url)}" ${opened.has(m.url)?'open':''}><summary><span><b>${E(m.name)}</b><br><span class="mut">${E(m.kickoff)} · ${m.entries.length} date${m.entries.length==1?'':'s'}</span></span><span class="r">${nxt(m)}</span></summary><div class="body"><div class="row h"><a href="${E(m.url)}">Open match page ↗</a></div>`+m.entries.map(e=>{const up=e.iso&&new Date(e.iso)>now;
   return `<div class="row ${e.iso&&!up?'past':''}"><span>${E(e.title)}</span><span class="r ${up?'up':''}">${e.iso?fmt(e.iso)+'<br><span class="mut">'+rel(e.iso)+'</span>':E(e.date)}</span></div>`}).join('')+'</div></details>').join(''):'No upcoming dates');
  syncAll();
  $('#wl').innerHTML=live().filter(m=>!open(m)).sort((a,b)=>String(a.kick).localeCompare(String(b.kick))).map(m=>`<div class="row"><a href="${E(m.url)}">${E(m.name)}</a><span class="mut">${E(m.kickoff)}</span></div>`).join('')||'<span class="mut">—</span>';
  renderCal();renderCredits();
 }
+$('#flt').addEventListener('change',e=>{const k=e.target.dataset.h;if(!k)return;const h=hid();e.target.checked?h.delete(k):h.add(k);hide=h;try{localStorage.setItem('hide',JSON.stringify([...h]))}catch(_){}draw()});
+$('#flt').addEventListener('click',e=>{if(e.target.id!=='fr')return;hide=null;try{localStorage.removeItem('hide')}catch(_){}draw()});
 /* ---- alerts ---- */
 async function alertsUI(){
  const box=$('#astate'),ios=/iPhone|iPad/.test(navigator.userAgent),app=navigator.standalone||matchMedia('(display-mode: standalone)').matches;

@@ -118,6 +118,17 @@ def test_audiences_and_hiding():
     assert t.is_relevant("Something new", {"access", "sth", "red"})                 # unknown sales always show
 
 
+def test_site_data_keeps_all_entries_tagged():
+    t.PROFILE_FILE = t.Path("no-such-profile.json")
+    state = {"matches": {"m": {"name": "Liverpool v X", "kickoff": "", "url": "u", "last_seen": "20990101T000000Z",
+             "entries": {"Local Members Ballot": "Tue 17 Nov 2026, 10:00am",
+                         "All Red Members who require a wheelchair bay": "Tue 17 Nov 2026, 11:00am"}}}}
+    d = t.build_site_data(state)
+    assert {e["title"]: e["aud"] for e in d["matches"][0]["entries"]} == {
+        "Local Members Ballot": ["local"], "All Red Members who require a wheelchair bay": ["access"]}
+    assert d["defaultHide"] == [] and "access" in d["audiences"]
+
+
 if __name__ == "__main__":
     fns = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
     for fn in fns:

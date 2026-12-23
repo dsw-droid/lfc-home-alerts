@@ -134,13 +134,13 @@ def diff_entries(old: dict[str, str], new: dict[str, dict]) -> list[tuple[str, s
 # --------------------------------------------------------------------------- #
 
 AUDIENCES = {
-    "access": "wheelchair / ambulant access",
-    "priority": "Priority Right Holders",
-    "young": "Young Adult Area",
-    "local": "local ballot",
-    "additional": "Additional Members",
-    "sth": "season ticket holder",
+    "sth": "Season ticket holders",
     "red": "All Red Members",
+    "additional": "Additional Members",
+    "local": "Local ballots",
+    "young": "Young Adult Area",
+    "priority": "Priority Right Holders",
+    "access": "Wheelchair / ambulant access",
 }
 
 
@@ -480,17 +480,16 @@ def build_site_data(state: dict, now: datetime | None = None) -> dict:
             continue
         entries = []
         for title, date in rec.get("entries", {}).items():
-            if not is_relevant(title, hidden):
-                continue
             dt = parse_dt(date)
-            entries.append({"title": title, "date": date, "iso": dt.strftime("%Y-%m-%dT%H:%M:%SZ") if dt else None})
+            entries.append({"title": title, "date": date, "iso": dt.strftime("%Y-%m-%dT%H:%M:%SZ") if dt else None,
+                            "aud": sorted(audiences(title))})
         matches.append({"name": rec.get("name") or pretty_slug(slug), "kickoff": rec.get("kickoff", ""),
                         "url": rec.get("url", ""), "entries": entries,
                         "kick": kick.strftime("%Y-%m-%dT%H:%M:%SZ") if kick else None})
     checked = state.get("last_ok")
     return {"checked": datetime.strptime(checked, "%Y%m%dT%H%M%SZ").strftime("%Y-%m-%dT%H:%M:%SZ") if checked else None,
             "alerts": state.get("alerts", [])[:30], "matches": matches,
-            "hidden": [AUDIENCES[k] for k in sorted(hidden)]}
+            "defaultHide": sorted(hidden), "audiences": AUDIENCES}
 
 
 def write_site(state: dict) -> None:
