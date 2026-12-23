@@ -129,6 +129,33 @@ def test_site_data_keeps_all_entries_tagged():
     assert d["defaultHide"] == [] and "access" in d["audiences"]
 
 
+def test_closing_times_parsed():
+    for body in (BODY_ONE_LINE, BODY_SPLIT):
+        got = {k: v["close"] for k, v in t.parse_entries(body).items()}
+        assert got["Additional Members Sale Registration"] == "Wed 18 Nov 2026, 10:00am", got
+        assert got["Young Adult Area Ballot"] == "Wed 18 Nov 2026, 09:00am", got
+        assert got["Additional Members Sale"] is None and got["Local Members Ballot"] is None, got
+    assert t.parse_close(["open until 9am Thursday 2 January"], "Tue 30 Dec 2026, 10:00am") == "Thu 2 Jan 2027, 09:00am"
+
+
+def test_closing_soon_and_calendar():
+    from datetime import datetime, timezone
+    m = {"m": {"name": "Liverpool v X", "url": "u", "kickoff": "", "updated": {},
+               "entries": {"Local Members Ballot": "Tue 17 Nov 2026, 10:00am"},
+               "closes": {"Local Members Ballot": "Wed 18 Nov 2026, 09:00am"}}}
+    at = lambda h: datetime(2026, 11, 18, h, 0, tzinfo=timezone.utc)
+    assert t.closing_soon(m, set(), at(5)) == []                       # 4h away: too early
+    (slug, rec, items), = t.closing_soon(m, set(), at(7))              # 2h away
+    title, msg = t.build_closing_alert("Liverpool v X", items, at(7))
+    assert "closing soon" in title and "closes Wed 18 Nov 2026, 09:00am (in 2h 00m)" in msg
+    rec["closing_sent"] = [items[0][3]]
+    assert t.closing_soon(m, set(), at(7)) == []                       # only once
+    m["m"]["closing_sent"] = []
+    assert t.closing_soon(m, {"local"}, at(7)) == []                   # hidden group
+    ics = t.build_ics(m, set())
+    assert ics.count("BEGIN:VEVENT") == 2 and "Closes: Liverpool v X: Local Members Ballot" in ics.replace("\r\n ", "")
+
+
 if __name__ == "__main__":
     fns = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
     for fn in fns:

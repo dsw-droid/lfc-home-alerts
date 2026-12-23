@@ -59,6 +59,7 @@ SITE_URL = os.environ.get("SITE_URL") or (
 VAPID_SEED = os.environ.get("VAPID_SEED")                # any long random string; keys are derived from it
 PUSH_SUBSCRIPTION = os.environ.get("PUSH_SUBSCRIPTION")  # JSON copied from the app (one object or a list)
 ALARM_MINUTES = 15   # reminder before each calendar event (honoured by Apple/Outlook)
+CLOSE_ALARM_MINUTES = 60
 EVENT_MINUTES = 30   # length of each calendar event
 LONDON = ZoneInfo("Europe/London")
 _FALLBACK_STAMP = "20260101T000000Z"
@@ -95,8 +96,32 @@ def _is_status(line: str) -> bool:
     return line.isupper() and len(line) < 40
 
 
+_MONTHS = {m: i for i, m in enumerate("jan feb mar apr may jun jul aug sep oct nov dec".split(), 1)}
+# "...until 10am Wednesday 18 November." -> closing time (only some sales say it)
+_UNTIL_RE = re.compile(
+    rf"\b(?:until|closes?(?:\s+at)?)\s+(\d{{1,2}})(?:[:.](\d{{2}}))?\s*([ap]m)\s+(?:on\s+)?({_DAYS})[a-z]*\s+(\d{{1,2}})\s+([A-Za-z]{{3,9}})",
+    re.I)
+
+
+def parse_close(lines: list[str], open_date: str) -> str | None:
+    """Look for a closing time in the text under a sale; returns it in the same format as the opening date."""
+    o = re.search(r"(\d{1,2})\s+([A-Za-z]{3})[A-Za-z]*\s+(\d{4})", open_date)
+    for l in lines:
+        if _LINE_RE.match(l):          # reached the next sale
+            break
+        m = _UNTIL_RE.search(l)
+        if m and o:
+            h, mm, ap, dow, day, mon = m.groups()
+            month, omonth = _MONTHS.get(mon[:3].lower()), _MONTHS.get(o.group(2).lower())
+            if not month or not omonth:
+                continue
+            year = int(o.group(3)) + (1 if month < omonth else 0)
+            return f"{dow[:3].title()} {int(day)} {mon[:3].title()} {year}, {int(h):02d}:{mm or '00'}{ap.lower()}"
+    return None
+
+
 def parse_entries(text: str) -> dict[str, dict]:
-    """Return {title: {"date": ..., "status": ...}} for every dated block on a match page."""
+    """Return {title: {"date", "status", "close"}} for every dated block on a match page."""
     lines = [l for l in (clean(x) for x in text.splitlines()) if l]
     entries: dict[str, dict] = {}
     for i, line in enumerate(lines):
@@ -106,13 +131,15 @@ def parse_entries(text: str) -> dict[str, dict]:
         status = (m.group("status") or "").strip()
         if not status and i > 0 and _is_status(lines[i - 1]):
             status = lines[i - 1]
-        title = next((l for l in lines[i + 1 : i + 4] if l.lower() not in _SKIP_TITLES), None)
-        if not title:
+        j = next((k for k in range(i + 1, min(i + 4, len(lines))) if lines[k].lower() not in _SKIP_TITLES), None)
+        if j is None:
             continue
+        title = lines[j]
+        date = clean(m.group("date"))
         base, n = title, 2
         while title in entries:  # two blocks with the same heading
             title, n = f"{base} #{n}", n + 1
-        entries[title] = {"date": clean(m.group("date")), "status": status}
+        entries[title] = {"date": date, "status": status, "close": parse_close(lines[j + 1 : j + 6], date)}
     return entries
 
 
@@ -350,12 +377,36 @@ def build_alert(name: str, kickoff: str, changes) -> tuple[str, str]:
     return title, "\n".join(lines)
 
 
+def _left(td: timedelta) -> str:
+    h, m = divmod(max(0, int(td.total_seconds() // 60)), 60)
+    return f"{h}h {m:02d}m" if h else f"{m}m"
+
+
+def closing_soon(matches: dict, hidden: set[str], now: datetime, window: timedelta = timedelta(hours=3)):
+    """[(slug, rec, [(title, close_text, close_dt, key)])] for open sales that close within `window`."""
+    out = []
+    for slug, rec in matches.items():
+        sent, items = set(rec.get("closing_sent", [])), []
+        for title, close in rec.get("closes", {}).items():
+            end, start = parse_dt(close), parse_dt(rec.get("entries", {}).get(title, ""))
+            key = f"{title}|{close}"
+            if end and start and start <= now < end <= now + window and key not in sent and is_relevant(title, hidden):
+                items.append((title, close, end, key))
+        if items:
+            out.append((slug, rec, items))
+    return out
+
+
+def build_closing_alert(name: str, items, now: datetime) -> tuple[str, str]:
+    lines = [f"• {t}: closes {c} (in {_left(end - now)})" for t, c, end, _k in items]
+    return f"{name} – closing soon", "\n".join(lines)
+
+
 # --------------------------------------------------------------------------- #
 # Calendar feed (.ics)
 # --------------------------------------------------------------------------- #
 
 _DT_RE = re.compile(r"(\d{1,2})\s+([A-Za-z]{3})[A-Za-z]*\s+(\d{4}),?\s+(\d{1,2})[:.](\d{2})\s*([ap])m", re.I)
-_MONTHS = {m: i for i, m in enumerate("jan feb mar apr may jun jul aug sep oct nov dec".split(), 1)}
 
 
 def parse_dt(s: str) -> datetime | None:
@@ -428,6 +479,8 @@ def build_ics(matches: dict, hidden: set[str] | None = None) -> str:
             if not is_relevant(title, hidden):
                 continue
             start = parse_dt(date)
+            close = rec.get("closes", {}).get(title)
+            end = parse_dt(close) if close else None
             if start is None:
                 print(f"  ! calendar: could not read date {date!r} for {slug}/{title}", file=sys.stderr)
                 continue
@@ -439,15 +492,23 @@ def build_ics(matches: dict, hidden: set[str] | None = None) -> str:
             summary = f"🎟️ {name}: {title}"
             desc = (f"{title} for {name}"
                     + (f" (kick-off {rec['kickoff']})" if rec.get("kickoff") else "")
-                    + f".\nStart time as listed on the LFC match page. Closing time and eligibility are on the page:\n{rec.get('url', '')}")
-            ev = ["BEGIN:VEVENT", f"UID:{uid}", f"DTSTAMP:{stamp}", f"LAST-MODIFIED:{stamp}", f"SEQUENCE:{seq}",
-                  f"DTSTART:{_fmt(start)}", f"DTEND:{_fmt(start + timedelta(minutes=EVENT_MINUTES))}",
-                  f"SUMMARY:{_esc(summary)}", f"DESCRIPTION:{_esc(desc)}"]
-            if rec.get("url"):
-                ev.append(f"URL:{rec['url']}")
-            ev += ["BEGIN:VALARM", "ACTION:DISPLAY", f"DESCRIPTION:{_esc(summary)}",
-                   f"TRIGGER:-PT{ALARM_MINUTES}M", "END:VALARM", "END:VEVENT"]
-            events.append((start, uid, ev))
+                    + ".\nStart time as listed on the LFC match page. "
+                    + (f"Closes {close}. Eligibility is on the page:" if end else "Closing time and eligibility are on the page:")
+                    + f"\n{rec.get('url', '')}")
+
+            def make(uid, s, e, summ, d, alarm):
+                ev = ["BEGIN:VEVENT", f"UID:{uid}", f"DTSTAMP:{stamp}", f"LAST-MODIFIED:{stamp}", f"SEQUENCE:{seq}",
+                      f"DTSTART:{_fmt(s)}", f"DTEND:{_fmt(e)}", f"SUMMARY:{_esc(summ)}", f"DESCRIPTION:{_esc(d)}"]
+                if rec.get("url"):
+                    ev.append(f"URL:{rec['url']}")
+                ev += ["BEGIN:VALARM", "ACTION:DISPLAY", f"DESCRIPTION:{_esc(summ)}",
+                       f"TRIGGER:-PT{alarm}M", "END:VALARM", "END:VEVENT"]
+                events.append((s, uid, ev))
+
+            make(uid, start, start + timedelta(minutes=EVENT_MINUTES), summary, desc, ALARM_MINUTES)
+            if end:
+                make(uid.replace("@", "--closes@"), end, end + timedelta(minutes=EVENT_MINUTES),
+                     f"⏳ Closes: {name}: {title}", f"{title} for {name} closes now.\n{rec.get('url', '')}", CLOSE_ALARM_MINUTES)
     events.sort(key=lambda e: (e[0], e[1]))
 
     lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//lfc-ticket-tracker//EN", "CALSCALE:GREGORIAN",
@@ -481,7 +542,10 @@ def build_site_data(state: dict, now: datetime | None = None) -> dict:
         entries = []
         for title, date in rec.get("entries", {}).items():
             dt = parse_dt(date)
+            close = rec.get("closes", {}).get(title)
+            cdt = parse_dt(close) if close else None
             entries.append({"title": title, "date": date, "iso": dt.strftime("%Y-%m-%dT%H:%M:%SZ") if dt else None,
+                            "close": close, "closeIso": cdt.strftime("%Y-%m-%dT%H:%M:%SZ") if cdt else None,
                             "aud": sorted(audiences(title))})
         matches.append({"name": rec.get("name") or pretty_slug(slug), "kickoff": rec.get("kickoff", ""),
                         "url": rec.get("url", ""), "entries": entries,
@@ -579,6 +643,7 @@ def run(dry_run: bool) -> None:
             rec.update(name=info["name"], kickoff=info["kickoff"], url=url)
             rec["last_seen"] = now_stamp
             rec["entries"].update({t: e["date"] for t, e in info["entries"].items()})  # cumulative
+            rec.setdefault("closes", {}).update({t: e["close"] for t, e in info["entries"].items() if e.get("close")})
             time.sleep(1.5)
         browser.close()
 
@@ -594,6 +659,16 @@ def run(dry_run: bool) -> None:
             notify(title, msg, click=url, tags=["soccer", "ticket"])
         state.setdefault("alerts", []).insert(0, {"t": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "title": title, "msg": msg})
         del state["alerts"][50:]
+
+    now = datetime.now(timezone.utc)
+    for _slug, rec, items in ([] if first_run else closing_soon(matches, hidden, now)):
+        title, msg = build_closing_alert(rec.get("name") or _slug, items, now)
+        print(f"\nALERT: {title}\n{msg}")
+        if not dry_run:
+            notify(title, msg, click=rec.get("url"), tags=["hourglass_flowing_sand", "ticket"])
+        state.setdefault("alerts", []).insert(0, {"t": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "title": title, "msg": msg})
+        del state["alerts"][50:]
+        rec.setdefault("closing_sent", []).extend(k for *_x, k in items)
 
     if first_run and not dry_run:
         with_info = sum(1 for m in matches.values() if m["entries"])
