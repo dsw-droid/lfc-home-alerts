@@ -6,7 +6,7 @@ on:
   workflow_dispatch:          # run it manually from the Actions tab
   push:
     branches: [main]
-    paths: ["index.html", "sw.js", "manifest.webmanifest"]
+    paths: ["index.html", "sw.js", "manifest.webmanifest", "profile.json"]
 
 permissions:
   contents: write             # commit state.json back to the repo
