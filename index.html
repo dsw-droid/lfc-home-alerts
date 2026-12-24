@@ -47,7 +47,7 @@ select,input{font:inherit;color:var(--fg);background:#f4f4f6;border:1px solid #d
 <section class="view" id="v-dates"><div class="card"><div class="row h"><h2 style="margin:0">Dates released</h2><button class="alt" id="ea" style="margin:0;padding:6px 10px;font-size:14px">Expand all</button></div><details id="flt"><summary></summary><div id="fb"></div></details><div id="dl" class="mut">Loading…</div></div>
 <div class="card"><h2>Waiting for info</h2><div id="wl"></div></div></section>
 <section class="view" id="v-credits">
-<div class="card"><h2>Your eligibility</h2><div id="cr-elig"></div></div>
+<div class="card"><details><summary><b>Your eligibility</b><span class="r mut" id="cr-el-s"></span></summary><div class="body"><div id="cr-elig"></div></div></details></div>
 <div class="card"><div class="tabs" id="cr-tabs"></div></div>
 <div class="card"><h2>Credits</h2><div id="cr-sum"></div></div>
 <div class="card"><h2>Games · tap to mark a ticket</h2><div class="tabs" id="cr-ven"></div><div id="cr-list"></div>
@@ -114,7 +114,7 @@ function eligHtml(){
   +`<p class="mut">Counts the games you’ve ticked on the season tabs below. A Premier League home credit needs a ticket bought through club sales and attendance, and isn’t earned if you forward the ticket or list it on the Ticket Exchange. LFC has published these Premier League home tiers for 26/27 only, so treat the July tier as a guide. Credits only count for season ticket holders and All Red Full, Light or Junior members.</p>`}
 const refresh=()=>data.matches.length?draw():renderCredits();
 function renderCredits(){
- $('#cr-elig').innerHTML=eligHtml();
+ $('#cr-elig').innerHTML=eligHtml();{const n=balance(seasonNow()-1,'PL','home');$('#cr-el-s').textContent='PL home '+n+' · '+(n>=TIER.guar?'Guaranteed':n>=TIER.reg?'Can register':'Limited')}
  const cur=seasonNow(),g=G(cs),early=cs<25,v=V(),comps=early?COMPS.slice(1):COMPS;
  $('#cr-tabs').innerHTML=Array.from({length:cur+2-Math.max(23,cur-3)},(_,i)=>Math.max(23,cur-3)+i).map(n=>`<button class="alt ${n===cs?'on':''}" data-s="${n}">${sname(n)}</button>`).join('');
  const table=side=>{const sum=f=>comps.reduce((t,c)=>t+f(c),0),one=c=>tally(cs,c,side),all=c=>balance(cs,c,side);
