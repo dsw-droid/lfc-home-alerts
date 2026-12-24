@@ -32,6 +32,7 @@ details[open]>summary>.r::after{transform:translateY(-50%) rotate(-90deg)}.body{
 .chk{width:36px;height:36px;padding:0;margin:0;border-radius:10px;background:#ececf1;color:#fff;font-size:20px}.chk.on{background:var(--grn)}
 select,input{font:inherit;color:var(--fg);background:#f4f4f6;border:1px solid #d5d5dd;border-radius:8px;padding:8px}
 #fb input{width:22px;height:22px;flex:none;margin:0}#flt summary{cursor:pointer;color:var(--mut);font-size:14px;padding:6px 0}
+.tier{font-weight:600}.tier.g{color:var(--grn)}.tier.x{color:var(--red,#c8102e)}
 #cr-tabs button{padding:10px 2px;font-size:14px}#cr-sum .tb{margin-bottom:14px}
 .view{display:none}.view.on{display:block}
 .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;margin:8px 0 12px}.cal>b{font-size:12px;color:var(--mut)}
@@ -46,6 +47,7 @@ select,input{font:inherit;color:var(--fg);background:#f4f4f6;border:1px solid #d
 <section class="view" id="v-dates"><div class="card"><div class="row h"><h2 style="margin:0">Dates released</h2><button class="alt" id="ea" style="margin:0;padding:6px 10px;font-size:14px">Expand all</button></div><details id="flt"><summary></summary><div id="fb"></div></details><div id="dl" class="mut">Loading…</div></div>
 <div class="card"><h2>Waiting for info</h2><div id="wl"></div></div></section>
 <section class="view" id="v-credits">
+<div class="card"><h2>Your eligibility</h2><div id="cr-elig"></div></div>
 <div class="card"><div class="tabs" id="cr-tabs"></div></div>
 <div class="card"><h2>Credits</h2><div id="cr-sum"></div></div>
 <div class="card"><h2>Games · tap to mark a ticket</h2><div class="tabs" id="cr-ven"></div><div id="cr-list"></div>
@@ -92,7 +94,27 @@ const balance=(n,c,v)=>counted(n,c,v).reduce((t,x)=>t+tally(x,c,v),0);
 const span=a=>a.length>1?sname(a[0])+' to '+sname(a[a.length-1]):sname(a[0])+' only';
 const opts=(list,on)=>list.map(c=>`<option value="${c}" ${c===on?'selected':''}>${nm(c)}</option>`).join('');
 const compOf=u=>/champions-league/i.test(u)?'UCL':/league-cup|carabao/i.test(u)?'League Cup':/fa-cup/i.test(u)?'FA Cup':'PL',opp=n=>n.replace(/^liverpool\s+v\s+/i,'');
+/* LFC's published Premier League home thresholds (confirmed for 26/27 only) */
+const TIER={guar:13,reg:4,skip:['arsenal','chelsea','everton','manchester city','man city','manchester united','man utd','man united','tottenham','spurs']};
+const tierOf=(n,o)=>n>=TIER.guar?{k:'g',t:'Guaranteed'}:n>=TIER.reg?{k:'r',t:'Can register'}:TIER.skip.some(x=>String(o).toLowerCase().includes(x))?{k:'x',t:'Can’t register'}:{k:'r',t:'Can register'};
+const tierText=n=>n>=TIER.guar?'Guaranteed access to all 19 home games.':n>=TIER.reg?'Can register for all 19 home games, with ballot priority on 7 of them.':'Can register for most home games, but not Arsenal, Chelsea, Everton, Man City, Man Utd, Spurs or the last game of the season. You may get a chance in the Additional Members sales.';
+const toNext=n=>n>=TIER.guar?'':n>=TIER.reg?(TIER.guar-n)+' more for guaranteed access.':(TIER.reg-n)+' more to register for every game.';
+const lab=c=>c==='PL'?'Premier League':nm(c);
+const msn=m=>{if(!m.kick)return seasonNow();const d=new Date(m.kick),y=d.getFullYear()%100;return d.getMonth()>=6?y:y-1};
+const tg=m=>{if(compOf(m.url)!=='PL')return '';const t=tierOf(balance(msn(m)-1,'PL','home'),opp(m.name));return ` · <span class="tier ${t.k}">${t.t}</span>`};
+function eligHtml(){
+ const cur=seasonNow(),rows=['PL','UCL','FA Cup','League Cup'].flatMap(c=>['home','away'].map(v=>{
+  const now=balance(cur-1,c,v),next=balance(cur,c,v),was=counted(cur-1,c,v),is=counted(cur,c,v),drop=was.filter(x=>!is.includes(x)).reduce((t,x)=>t+tally(x,c,v),0);
+  return `<tr><td>${lab(c)} ${v}</td><td>${now}</td><td><b>${next}</b>${drop?` <span class="mut">(${drop} drop out)</span>`:''}</td></tr>`}));
+ const n0=balance(cur-1,'PL','home'),n1=balance(cur,'PL','home'),have=new Set(G(cur).fx.map(f=>f.u).filter(Boolean));
+ const left=live().filter(m=>compOf(m.url)==='PL'&&!have.has(m.url)&&(!m.kick||new Date(m.kick)>Date.now())).length;
+ return `<table class="tb"><tr><th>Credit Balance</th><th>${sname(cur)} now</th><th>${sname(cur+1)} from July</th></tr>${rows.join('')}</table>`
+  +`<p><b>Premier League home, now: ${n0}.</b> ${tierText(n0)}</p>`
+  +`<p><b>From July: ${n1}${left?`, or ${n1+left} if you get tickets for the ${left} home game${left==1?'':'s'} still listed`:''}.</b> ${tierText(n1)} <span class="mut">${toNext(n1)}</span></p>`
+  +`<p class="mut">Counts the games you’ve ticked on the season tabs below. A Premier League home credit needs a ticket bought through club sales and attendance, and isn’t earned if you forward the ticket or list it on the Ticket Exchange. LFC has published these Premier League home tiers for 26/27 only, so treat the July tier as a guide. Credits only count for season ticket holders and All Red Full, Light or Junior members.</p>`}
+const refresh=()=>data.matches.length?draw():renderCredits();
 function renderCredits(){
+ $('#cr-elig').innerHTML=eligHtml();
  const cur=seasonNow(),g=G(cs),early=cs<25,v=V(),comps=early?COMPS.slice(1):COMPS;
  $('#cr-tabs').innerHTML=Array.from({length:cur+2-Math.max(23,cur-3)},(_,i)=>Math.max(23,cur-3)+i).map(n=>`<button class="alt ${n===cs?'on':''}" data-s="${n}">${sname(n)}</button>`).join('');
  const table=side=>{const sum=f=>comps.reduce((t,c)=>t+f(c),0),one=c=>tally(cs,c,side),all=c=>balance(cs,c,side);
@@ -124,8 +146,8 @@ $('#v-credits').addEventListener('click',e=>{if(e.target.closest('select'))retur
  else if(b.id==='cr-copy'){navigator.clipboard&&navigator.clipboard.writeText($('#cr-json').value);b.textContent='Copied ✓';return}
  else if(b.id==='cr-restore'){try{const o=JSON.parse($('#cr-json').value);if(!o||typeof o!=='object'||Array.isArray(o))throw 0;cr=o}catch(_){alert('That isn’t valid backup text.');return}}
  else return;
- save();sync();renderCredits()});
-$('#v-credits').addEventListener('change',e=>{const t=e.target,f=t.dataset.a==='c'&&S(cs).fx.find(x=>x.id===t.dataset.i);if(f){f.comp=t.value;save();sync();renderCredits()}});
+ save();sync();refresh()});
+$('#v-credits').addEventListener('change',e=>{const t=e.target,f=t.dataset.a==='c'&&S(cs).fx.find(x=>x.id===t.dataset.i);if(f){f.comp=t.value;save();sync();refresh()}});
 /* ---- calendar ---- */
 let hide=null;try{const h=localStorage.getItem('hide');if(h)hide=new Set(JSON.parse(h))}catch(e){}
 const hid=()=>hide||new Set(data.defaultHide||[]),vis=e=>{const t=e.aud||[];return !t.length||t.some(k=>!hid().has(k))};
@@ -164,7 +186,7 @@ function draw(){
  const open=m=>m.entries.some(act);
  const with_=live().filter(open).sort((a,b)=>soon(a)-soon(b));
  const nxt=m=>{const o=m.entries.filter(isOpen).sort((a,b)=>a.closeIso<b.closeIso?-1:1)[0];if(o)return `<span class="up">Open now</span><br><span class="mut">closes ${rel(o.closeIso)}</span>`;const u=m.entries.filter(e=>e.iso&&new Date(e.iso)>now).sort((a,b)=>a.iso<b.iso?-1:1)[0];return u?`<span class="up">${fmt(u.iso)}</span><br><span class="mut">${rel(u.iso)}</span>`:'<span class="mut">Recently opened</span>'};
- $('#dl').innerHTML=(with_.length?with_.map(m=>`<details data-k="${E(m.url)}" ${opened.has(m.url)?'open':''}><summary><span><b>${E(m.name)}</b><br><span class="mut">${E(m.kickoff)} · ${m.entries.length} date${m.entries.length==1?'':'s'}</span></span><span class="r">${nxt(m)}</span></summary><div class="body"><div class="row h"><a href="${E(m.url)}">Open match page ↗</a></div>`+m.entries.map(e=>{const up=e.iso&&new Date(e.iso)>now,on=isOpen(e),cl=e.closeIso&&new Date(e.closeIso)<=now;
+ $('#dl').innerHTML=(with_.length?with_.map(m=>`<details data-k="${E(m.url)}" ${opened.has(m.url)?'open':''}><summary><span><b>${E(m.name)}</b><br><span class="mut">${E(m.kickoff)} · ${m.entries.length} date${m.entries.length==1?'':'s'}${tg(m)}</span></span><span class="r">${nxt(m)}</span></summary><div class="body"><div class="row h"><a href="${E(m.url)}">Open match page ↗</a></div>`+m.entries.map(e=>{const up=e.iso&&new Date(e.iso)>now,on=isOpen(e),cl=e.closeIso&&new Date(e.closeIso)<=now;
   const right=on?`Open now<br><span class="mut">closes ${rel(e.closeIso)}</span>`:cl?`Closed<br><span class="mut">${rel(e.closeIso)}</span>`:e.iso?fmt(e.iso)+'<br><span class="mut">'+rel(e.iso)+'</span>'+(e.closeIso&&up?'<br><span class="mut">until '+fmt(e.closeIso)+'</span>':''):E(e.date);
   return `<div class="row ${e.iso&&!up&&!on?'past':''}"><span>${E(e.title)}</span><span class="r ${up||on?'up':''}">${right}</span></div>`}).join('')+'</div></details>').join(''):'No upcoming dates');
  syncAll();
