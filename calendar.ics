@@ -2418,6 +2418,72 @@ TRIGGER:-PT15M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:liverpool-v-coventry-city-english-premier-league-20270102--local-genera
+ l-ballot@lfc-ticket-tracker
+DTSTAMP:20261228T194007Z
+LAST-MODIFIED:20261228T194007Z
+SEQUENCE:521020
+DTSTART:20261216T100000Z
+DTEND:20261216T103000Z
+SUMMARY:🎟️ Liverpool v Coventry City: Local General Ballot
+DESCRIPTION:Local General Ballot for Liverpool v Coventry City (kick-off 15
+ :00 / SAT 2 JAN).\nStart time as listed on the LFC match page. Closes Thu 
+ 17 Dec 2026\, 09:00am. Eligibility is on the page:\nhttps://www.liverpoolf
+ c.com/tickets/match/liverpool-v-coventry-city-english-premier-league-20270
+ 102
+URL:https://www.liverpoolfc.com/tickets/match/liverpool-v-coventry-city-eng
+ lish-premier-league-20270102
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🎟️ Liverpool v Coventry City: Local General Ballot
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:liverpool-v-coventry-city-english-premier-league-20270102--local-member
+ s-ballot@lfc-ticket-tracker
+DTSTAMP:20261228T194007Z
+LAST-MODIFIED:20261228T194007Z
+SEQUENCE:521020
+DTSTART:20261216T100000Z
+DTEND:20261216T103000Z
+SUMMARY:🎟️ Liverpool v Coventry City: Local Members Ballot
+DESCRIPTION:Local Members Ballot for Liverpool v Coventry City (kick-off 15
+ :00 / SAT 2 JAN).\nStart time as listed on the LFC match page. Closes Thu 
+ 17 Dec 2026\, 09:00am. Eligibility is on the page:\nhttps://www.liverpoolf
+ c.com/tickets/match/liverpool-v-coventry-city-english-premier-league-20270
+ 102
+URL:https://www.liverpoolfc.com/tickets/match/liverpool-v-coventry-city-eng
+ lish-premier-league-20270102
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🎟️ Liverpool v Coventry City: Local Members Ballot
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:liverpool-v-coventry-city-english-premier-league-20270102--young-adult-
+ area-ballot@lfc-ticket-tracker
+DTSTAMP:20261228T194007Z
+LAST-MODIFIED:20261228T194007Z
+SEQUENCE:521020
+DTSTART:20261216T100000Z
+DTEND:20261216T103000Z
+SUMMARY:🎟️ Liverpool v Coventry City: Young Adult Area Ballot
+DESCRIPTION:Young Adult Area Ballot for Liverpool v Coventry City (kick-off
+  15:00 / SAT 2 JAN).\nStart time as listed on the LFC match page. Closes T
+ hu 17 Dec 2026\, 09:00am. Eligibility is on the page:\nhttps://www.liverpo
+ olfc.com/tickets/match/liverpool-v-coventry-city-english-premier-league-20
+ 270102
+URL:https://www.liverpoolfc.com/tickets/match/liverpool-v-coventry-city-eng
+ lish-premier-league-20270102
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🎟️ Liverpool v Coventry City: Young Adult Area Ballot
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:liverpool-v-coventry-english-premier-league-20270201--local-general-bal
  lot@lfc-ticket-tracker
 DTSTAMP:20260101T000000Z
@@ -2482,6 +2548,30 @@ TRIGGER:-PT15M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:liverpool-v-coventry-city-english-premier-league-20270102--additional-m
+ embers-sale-registration@lfc-ticket-tracker
+DTSTAMP:20261228T194007Z
+LAST-MODIFIED:20261228T194007Z
+SEQUENCE:521020
+DTSTART:20261216T110000Z
+DTEND:20261216T113000Z
+SUMMARY:🎟️ Liverpool v Coventry City: Additional Members Sale Registra
+ tion
+DESCRIPTION:Additional Members Sale Registration for Liverpool v Coventry C
+ ity (kick-off 15:00 / SAT 2 JAN).\nStart time as listed on the LFC match p
+ age. Closes Thu 17 Dec 2026\, 10:00am. Eligibility is on the page:\nhttps:
+ //www.liverpoolfc.com/tickets/match/liverpool-v-coventry-city-english-prem
+ ier-league-20270102
+URL:https://www.liverpoolfc.com/tickets/match/liverpool-v-coventry-city-eng
+ lish-premier-league-20270102
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🎟️ Liverpool v Coventry City: Additional Members Sale Regi
+ stration
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:liverpool-v-coventry-english-premier-league-20270201--additional-member
  s-sale-registration@lfc-ticket-tracker
 DTSTAMP:20260101T000000Z
@@ -2503,6 +2593,66 @@ ACTION:DISPLAY
 DESCRIPTION:🎟️ Liverpool v Coventry City: Additional Members Sale Regi
  stration
 TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:liverpool-v-coventry-city-english-premier-league-20270102--local-genera
+ l-ballot--closes@lfc-ticket-tracker
+DTSTAMP:20261228T194007Z
+LAST-MODIFIED:20261228T194007Z
+SEQUENCE:521020
+DTSTART:20261217T090000Z
+DTEND:20261217T093000Z
+SUMMARY:⏳ Closes: Liverpool v Coventry City: Local General Ballot
+DESCRIPTION:Local General Ballot for Liverpool v Coventry City closes now.\
+ nhttps://www.liverpoolfc.com/tickets/match/liverpool-v-coventry-city-engli
+ sh-premier-league-20270102
+URL:https://www.liverpoolfc.com/tickets/match/liverpool-v-coventry-city-eng
+ lish-premier-league-20270102
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏳ Closes: Liverpool v Coventry City: Local General Ballot
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:liverpool-v-coventry-city-english-premier-league-20270102--local-member
+ s-ballot--closes@lfc-ticket-tracker
+DTSTAMP:20261228T194007Z
+LAST-MODIFIED:20261228T194007Z
+SEQUENCE:521020
+DTSTART:20261217T090000Z
+DTEND:20261217T093000Z
+SUMMARY:⏳ Closes: Liverpool v Coventry City: Local Members Ballot
+DESCRIPTION:Local Members Ballot for Liverpool v Coventry City closes now.\
+ nhttps://www.liverpoolfc.com/tickets/match/liverpool-v-coventry-city-engli
+ sh-premier-league-20270102
+URL:https://www.liverpoolfc.com/tickets/match/liverpool-v-coventry-city-eng
+ lish-premier-league-20270102
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏳ Closes: Liverpool v Coventry City: Local Members Ballot
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:liverpool-v-coventry-city-english-premier-league-20270102--young-adult-
+ area-ballot--closes@lfc-ticket-tracker
+DTSTAMP:20261228T194007Z
+LAST-MODIFIED:20261228T194007Z
+SEQUENCE:521020
+DTSTART:20261217T090000Z
+DTEND:20261217T093000Z
+SUMMARY:⏳ Closes: Liverpool v Coventry City: Young Adult Area Ballot
+DESCRIPTION:Young Adult Area Ballot for Liverpool v Coventry City closes no
+ w.\nhttps://www.liverpoolfc.com/tickets/match/liverpool-v-coventry-city-en
+ glish-premier-league-20270102
+URL:https://www.liverpoolfc.com/tickets/match/liverpool-v-coventry-city-eng
+ lish-premier-league-20270102
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏳ Closes: Liverpool v Coventry City: Young Adult Area Ballot
+TRIGGER:-PT60M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
@@ -2562,6 +2712,28 @@ URL:https://www.liverpoolfc.com/tickets/match/liverpool-v-coventry-english-
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:⏳ Closes: Liverpool v Coventry City: Young Adult Area Ballot
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:liverpool-v-coventry-city-english-premier-league-20270102--additional-m
+ embers-sale-registration--closes@lfc-ticket-tracker
+DTSTAMP:20261228T194007Z
+LAST-MODIFIED:20261228T194007Z
+SEQUENCE:521020
+DTSTART:20261217T100000Z
+DTEND:20261217T103000Z
+SUMMARY:⏳ Closes: Liverpool v Coventry City: Additional Members Sale Regi
+ stration
+DESCRIPTION:Additional Members Sale Registration for Liverpool v Coventry C
+ ity closes now.\nhttps://www.liverpoolfc.com/tickets/match/liverpool-v-cov
+ entry-city-english-premier-league-20270102
+URL:https://www.liverpoolfc.com/tickets/match/liverpool-v-coventry-city-eng
+ lish-premier-league-20270102
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏳ Closes: Liverpool v Coventry City: Additional Members Sale 
+ Registration
 TRIGGER:-PT60M
 END:VALARM
 END:VEVENT
@@ -2698,6 +2870,27 @@ BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:🎟️ Liverpool v Crystal Palace: All Season Ticket Holders a
  nd All Red Members
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:liverpool-v-coventry-city-english-premier-league-20270102--additional-m
+ embers-sale@lfc-ticket-tracker
+DTSTAMP:20261228T194007Z
+LAST-MODIFIED:20261228T194007Z
+SEQUENCE:521020
+DTSTART:20261223T110000Z
+DTEND:20261223T113000Z
+SUMMARY:🎟️ Liverpool v Coventry City: Additional Members Sale
+DESCRIPTION:Additional Members Sale for Liverpool v Coventry City (kick-off
+  15:00 / SAT 2 JAN).\nStart time as listed on the LFC match page. Closing 
+ time and eligibility are on the page:\nhttps://www.liverpoolfc.com/tickets
+ /match/liverpool-v-coventry-city-english-premier-league-20270102
+URL:https://www.liverpoolfc.com/tickets/match/liverpool-v-coventry-city-eng
+ lish-premier-league-20270102
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🎟️ Liverpool v Coventry City: Additional Members Sale
 TRIGGER:-PT15M
 END:VALARM
 END:VEVENT
