@@ -2979,6 +2979,174 @@ TRIGGER:-PT60M
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
+UID:liverpool-v-crystal-palace-2026-27--local-general-ballot@lfc-ticket-tra
+ cker
+DTSTAMP:20261229T181309Z
+LAST-MODIFIED:20261229T181309Z
+SEQUENCE:522373
+DTSTART:20270104T100000Z
+DTEND:20270104T103000Z
+SUMMARY:🎟️ Liverpool v Crystal Palace: Local General Ballot
+DESCRIPTION:Local General Ballot for Liverpool v Crystal Palace (kick-off 1
+ 5:00 / SAT 16 JAN).\nStart time as listed on the LFC match page. Closes Tu
+ e 5 Jan 2027\, 09:00am. Eligibility is on the page:\nhttps://www.liverpool
+ fc.com/tickets/match/liverpool-v-crystal-palace-2026-27
+URL:https://www.liverpoolfc.com/tickets/match/liverpool-v-crystal-palace-20
+ 26-27
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🎟️ Liverpool v Crystal Palace: Local General Ballot
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:liverpool-v-crystal-palace-2026-27--local-members-ballot@lfc-ticket-tra
+ cker
+DTSTAMP:20261229T181309Z
+LAST-MODIFIED:20261229T181309Z
+SEQUENCE:522373
+DTSTART:20270104T100000Z
+DTEND:20270104T103000Z
+SUMMARY:🎟️ Liverpool v Crystal Palace: Local Members Ballot
+DESCRIPTION:Local Members Ballot for Liverpool v Crystal Palace (kick-off 1
+ 5:00 / SAT 16 JAN).\nStart time as listed on the LFC match page. Closes Tu
+ e 5 Jan 2027\, 09:00am. Eligibility is on the page:\nhttps://www.liverpool
+ fc.com/tickets/match/liverpool-v-crystal-palace-2026-27
+URL:https://www.liverpoolfc.com/tickets/match/liverpool-v-crystal-palace-20
+ 26-27
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🎟️ Liverpool v Crystal Palace: Local Members Ballot
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:liverpool-v-crystal-palace-2026-27--young-adult-area-ballot@lfc-ticket-
+ tracker
+DTSTAMP:20261229T181309Z
+LAST-MODIFIED:20261229T181309Z
+SEQUENCE:522373
+DTSTART:20270104T100000Z
+DTEND:20270104T103000Z
+SUMMARY:🎟️ Liverpool v Crystal Palace: Young Adult Area Ballot
+DESCRIPTION:Young Adult Area Ballot for Liverpool v Crystal Palace (kick-of
+ f 15:00 / SAT 16 JAN).\nStart time as listed on the LFC match page. Closes
+  Tue 5 Jan 2027\, 09:00am. Eligibility is on the page:\nhttps://www.liverp
+ oolfc.com/tickets/match/liverpool-v-crystal-palace-2026-27
+URL:https://www.liverpoolfc.com/tickets/match/liverpool-v-crystal-palace-20
+ 26-27
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🎟️ Liverpool v Crystal Palace: Young Adult Area Ballot
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:liverpool-v-crystal-palace-2026-27--additional-members-sale-registratio
+ n@lfc-ticket-tracker
+DTSTAMP:20261229T181309Z
+LAST-MODIFIED:20261229T181309Z
+SEQUENCE:522373
+DTSTART:20270104T110000Z
+DTEND:20270104T113000Z
+SUMMARY:🎟️ Liverpool v Crystal Palace: Additional Members Sale Registr
+ ation
+DESCRIPTION:Additional Members Sale Registration for Liverpool v Crystal Pa
+ lace (kick-off 15:00 / SAT 16 JAN).\nStart time as listed on the LFC match
+  page. Closes Tue 5 Jan 2027\, 10:00am. Eligibility is on the page:\nhttps
+ ://www.liverpoolfc.com/tickets/match/liverpool-v-crystal-palace-2026-27
+URL:https://www.liverpoolfc.com/tickets/match/liverpool-v-crystal-palace-20
+ 26-27
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🎟️ Liverpool v Crystal Palace: Additional Members Sale Reg
+ istration
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:liverpool-v-crystal-palace-2026-27--local-general-ballot--closes@lfc-ti
+ cket-tracker
+DTSTAMP:20261229T181309Z
+LAST-MODIFIED:20261229T181309Z
+SEQUENCE:522373
+DTSTART:20270105T090000Z
+DTEND:20270105T093000Z
+SUMMARY:⏳ Closes: Liverpool v Crystal Palace: Local General Ballot
+DESCRIPTION:Local General Ballot for Liverpool v Crystal Palace closes now.
+ \nhttps://www.liverpoolfc.com/tickets/match/liverpool-v-crystal-palace-202
+ 6-27
+URL:https://www.liverpoolfc.com/tickets/match/liverpool-v-crystal-palace-20
+ 26-27
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏳ Closes: Liverpool v Crystal Palace: Local General Ballot
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:liverpool-v-crystal-palace-2026-27--local-members-ballot--closes@lfc-ti
+ cket-tracker
+DTSTAMP:20261229T181309Z
+LAST-MODIFIED:20261229T181309Z
+SEQUENCE:522373
+DTSTART:20270105T090000Z
+DTEND:20270105T093000Z
+SUMMARY:⏳ Closes: Liverpool v Crystal Palace: Local Members Ballot
+DESCRIPTION:Local Members Ballot for Liverpool v Crystal Palace closes now.
+ \nhttps://www.liverpoolfc.com/tickets/match/liverpool-v-crystal-palace-202
+ 6-27
+URL:https://www.liverpoolfc.com/tickets/match/liverpool-v-crystal-palace-20
+ 26-27
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏳ Closes: Liverpool v Crystal Palace: Local Members Ballot
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:liverpool-v-crystal-palace-2026-27--young-adult-area-ballot--closes@lfc
+ -ticket-tracker
+DTSTAMP:20261229T181309Z
+LAST-MODIFIED:20261229T181309Z
+SEQUENCE:522373
+DTSTART:20270105T090000Z
+DTEND:20270105T093000Z
+SUMMARY:⏳ Closes: Liverpool v Crystal Palace: Young Adult Area Ballot
+DESCRIPTION:Young Adult Area Ballot for Liverpool v Crystal Palace closes n
+ ow.\nhttps://www.liverpoolfc.com/tickets/match/liverpool-v-crystal-palace-
+ 2026-27
+URL:https://www.liverpoolfc.com/tickets/match/liverpool-v-crystal-palace-20
+ 26-27
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏳ Closes: Liverpool v Crystal Palace: Young Adult Area Ballot
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:liverpool-v-crystal-palace-2026-27--additional-members-sale-registratio
+ n--closes@lfc-ticket-tracker
+DTSTAMP:20261229T181309Z
+LAST-MODIFIED:20261229T181309Z
+SEQUENCE:522373
+DTSTART:20270105T100000Z
+DTEND:20270105T103000Z
+SUMMARY:⏳ Closes: Liverpool v Crystal Palace: Additional Members Sale Reg
+ istration
+DESCRIPTION:Additional Members Sale Registration for Liverpool v Crystal Pa
+ lace closes now.\nhttps://www.liverpoolfc.com/tickets/match/liverpool-v-cr
+ ystal-palace-2026-27
+URL:https://www.liverpoolfc.com/tickets/match/liverpool-v-crystal-palace-20
+ 26-27
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:⏳ Closes: Liverpool v Crystal Palace: Additional Members Sale
+  Registration
+TRIGGER:-PT60M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
 UID:liverpool-v-crystal-palace-english-league-cup-20270113--priority-right-
  holders@lfc-ticket-tracker
 DTSTAMP:20261222T174909Z
@@ -3203,6 +3371,27 @@ BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:🎟️ Liverpool v Crystal Palace: Season Ticket Holders & All
   Red Members who have registered
+TRIGGER:-PT15M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:liverpool-v-crystal-palace-2026-27--additional-members-sale@lfc-ticket-
+ tracker
+DTSTAMP:20261229T181309Z
+LAST-MODIFIED:20261229T181309Z
+SEQUENCE:522373
+DTSTART:20270111T110000Z
+DTEND:20270111T113000Z
+SUMMARY:🎟️ Liverpool v Crystal Palace: Additional Members Sale
+DESCRIPTION:Additional Members Sale for Liverpool v Crystal Palace (kick-of
+ f 15:00 / SAT 16 JAN).\nStart time as listed on the LFC match page. Closin
+ g time and eligibility are on the page:\nhttps://www.liverpoolfc.com/ticke
+ ts/match/liverpool-v-crystal-palace-2026-27
+URL:https://www.liverpoolfc.com/tickets/match/liverpool-v-crystal-palace-20
+ 26-27
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:🎟️ Liverpool v Crystal Palace: Additional Members Sale
 TRIGGER:-PT15M
 END:VALARM
 END:VEVENT

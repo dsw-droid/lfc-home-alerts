@@ -1,6 +1,11 @@
 {
   "alerts": [
     {
+      "msg": "• Additional Members Sale Registration: Mon 4 Jan 2027, 11:00am\n• Additional Members Sale: Mon 11 Jan 2027, 11:00am\n• Young Adult Area Ballot: Mon 4 Jan 2027, 10:00am\n• Local Members Ballot: Mon 4 Jan 2027, 10:00am\n• Local General Ballot: Mon 4 Jan 2027, 10:00am",
+      "t": "2026-12-29T18:14:26Z",
+      "title": "Liverpool v Crystal Palace – ticket info (Sat 16 Jan)"
+    },
+    {
       "msg": "• Additional Members Sale Registration: Wed 16 Dec 2026, 11:00am\n• Additional Members Sale: Wed 23 Dec 2026, 11:00am\n• Young Adult Area Ballot: Wed 16 Dec 2026, 10:00am\n• Local Members Ballot: Wed 16 Dec 2026, 10:00am\n• Local General Ballot: Wed 16 Dec 2026, 10:00am",
       "t": "2026-12-28T19:41:36Z",
       "title": "Liverpool v Coventry City – ticket info (Sat 2 Jan)"
@@ -53,8 +58,8 @@
   ],
   "consecutive_failures": 0,
   "initialised": true,
-  "last_ok": "20261229T102010Z",
-  "last_total_entries": 57,
+  "last_ok": "20261229T181309Z",
+  "last_total_entries": 37,
   "matches": {
     "2026-27-carabao-cup-semi-final-first-leg": {
       "entries": {},
@@ -82,7 +87,7 @@
       "closes": {},
       "entries": {},
       "kickoff": "20:00 / WED 27 JAN",
-      "last_seen": "20261229T102010Z",
+      "last_seen": "20261229T181309Z",
       "name": "Liverpool v RC Lens",
       "url": "https://www.liverpoolfc.com/tickets/match/liverpool-champions-league-rc-lens-202627"
     },
@@ -100,7 +105,7 @@
         "All Red Members who require a wheelchair bay or ambulant seating ONLY": "Mon 9 Nov 2026, 13:00pm"
       },
       "kickoff": "20:00 / WED 3 MAR",
-      "last_seen": "20261229T102010Z",
+      "last_seen": "20261229T181309Z",
       "name": "Liverpool v Aston Villa",
       "url": "https://www.liverpoolfc.com/tickets/match/liverpool-v-aston-villa-2026-27"
     },
@@ -194,7 +199,7 @@
         "Young Adult Area Ballot": "Wed 16 Dec 2026, 10:00am"
       },
       "kickoff": "15:00 / SAT 2 JAN",
-      "last_seen": "20261229T102010Z",
+      "last_seen": "20261229T181309Z",
       "name": "Liverpool v Coventry City",
       "updated": {
         "Additional Members Sale": "20261228T194007Z",
@@ -231,22 +236,38 @@
     },
     "liverpool-v-crystal-palace-2026-27": {
       "closes": {
+        "Additional Members Sale Registration": "Tue 5 Jan 2027, 10:00am",
         "All Red Members": "Wed 11 Nov 2026, 10:00am",
         "All Red Members Ticket Sale Registration": "Mon 2 Nov 2026, 10:00am",
         "All Red Members Ticket Sale Registration #2": "Mon 2 Nov 2026, 10:00am",
         "All Red Members who require a wheelchair bay or ambulant seating ONLY": "Mon 9 Nov 2026, 12:00pm",
-        "All Red Members who require a wheelchair bay or ambulant seating ONLY #2": "Mon 9 Nov 2026, 05:00pm"
+        "All Red Members who require a wheelchair bay or ambulant seating ONLY #2": "Mon 9 Nov 2026, 05:00pm",
+        "Local General Ballot": "Tue 5 Jan 2027, 09:00am",
+        "Local Members Ballot": "Tue 5 Jan 2027, 09:00am",
+        "Young Adult Area Ballot": "Tue 5 Jan 2027, 09:00am"
       },
       "entries": {
+        "Additional Members Sale": "Mon 11 Jan 2027, 11:00am",
+        "Additional Members Sale Registration": "Mon 4 Jan 2027, 11:00am",
         "All Red Members": "Tue 10 Nov 2026, 08:15am",
         "All Red Members Ticket Sale Registration": "Mon 26 Oct 2026, 14:00pm",
         "All Red Members Ticket Sale Registration #2": "Mon 26 Oct 2026, 14:00pm",
         "All Red Members who require a wheelchair bay or ambulant seating ONLY": "Mon 9 Nov 2026, 08:15am",
-        "All Red Members who require a wheelchair bay or ambulant seating ONLY #2": "Mon 9 Nov 2026, 13:00pm"
+        "All Red Members who require a wheelchair bay or ambulant seating ONLY #2": "Mon 9 Nov 2026, 13:00pm",
+        "Local General Ballot": "Mon 4 Jan 2027, 10:00am",
+        "Local Members Ballot": "Mon 4 Jan 2027, 10:00am",
+        "Young Adult Area Ballot": "Mon 4 Jan 2027, 10:00am"
       },
       "kickoff": "15:00 / SAT 16 JAN",
-      "last_seen": "20261229T102010Z",
+      "last_seen": "20261229T181309Z",
       "name": "Liverpool v Crystal Palace",
+      "updated": {
+        "Additional Members Sale": "20261229T181309Z",
+        "Additional Members Sale Registration": "20261229T181309Z",
+        "Local General Ballot": "20261229T181309Z",
+        "Local Members Ballot": "20261229T181309Z",
+        "Young Adult Area Ballot": "20261229T181309Z"
+      },
       "url": "https://www.liverpoolfc.com/tickets/match/liverpool-v-crystal-palace-2026-27"
     },
     "liverpool-v-crystal-palace-english-league-cup-20270113": {
@@ -272,7 +293,7 @@
         "Season Ticket Holders and All Red Members #3": "Wed 6 Jan 2027, 08:15am"
       },
       "kickoff": "20:00 / WED 13 JAN",
-      "last_seen": "20261229T102010Z",
+      "last_seen": "20261229T181309Z",
       "name": "Liverpool v Crystal Palace",
       "updated": {
         "All Season Ticket Holders and All Red Members": "20261222T174909Z",
@@ -313,7 +334,7 @@
         "All Red Members who require a wheelchair bay or ambulant seating ONLY #2": "Mon 9 Nov 2026, 13:00pm"
       },
       "kickoff": "12:30 / SAT 30 JAN",
-      "last_seen": "20261229T102010Z",
+      "last_seen": "20261229T181309Z",
       "name": "Liverpool v Everton",
       "url": "https://www.liverpoolfc.com/tickets/match/liverpool-v-everton-english-premier-league-20270130"
     },
@@ -355,7 +376,7 @@
         "All Red Members who require a wheelchair bay or ambulant seating ONLY #2": "Mon 9 Nov 2026, 13:00pm"
       },
       "kickoff": "14:00 / SUN 21 FEB",
-      "last_seen": "20261229T102010Z",
+      "last_seen": "20261229T181309Z",
       "name": "Liverpool v Hull City",
       "updated": {
         "All Red Members": "20261222T174909Z",
@@ -382,7 +403,7 @@
         "All Red Members who require a wheelchair bay or ambulant seating ONLY #2": "Mon 9 Nov 2026, 13:00pm"
       },
       "kickoff": "15:00 / SAT 13 MAR",
-      "last_seen": "20261229T102010Z",
+      "last_seen": "20261229T181309Z",
       "name": "Liverpool v Ipswich Town",
       "url": "https://www.liverpoolfc.com/tickets/match/liverpool-v-ipswich-2026-27"
     },
